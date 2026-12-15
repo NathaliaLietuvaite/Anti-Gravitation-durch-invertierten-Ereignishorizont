@@ -17,11 +17,11 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINDOWS_ILLEGAL = set('<>:"/\\|?*')
 MODERNIZED_ROOT_SPECS = (
     "README.md",
-    "QRAD-CE-V4.md",
-    "QRAD-CE-V4-Appendix-B.md",
+    "QRAD-CE-V5.md",
     "2025/README.md",
     "archive/README.md",
     "rtl/README.md",
+    "formal_lean4/README.md",
 )
 
 

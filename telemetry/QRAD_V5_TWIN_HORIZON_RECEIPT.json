@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-15",
+  "metrics": {
+    "conservation_gate_01": {
+      "M1_CLOSED_BOX_PROPELLANTLESS_CLAIM": {
+        "assigned_register": "REGISTER_I",
+        "force_per_watt_n_w": 2.94e-07,
+        "hard_veto": true,
+        "landauer_floor_j": 3.5466202225022446e-18,
+        "mechanism_kind": "CLOSED_CAVITY_TMFE",
+        "momentum_residual_n": 2.94e-06,
+        "name": "M1_CLOSED_BOX_PROPELLANTLESS_CLAIM",
+        "supported_mass_mg_at_1g": 0.299797,
+        "veto_reasons": [
+          "INV-CG-01_UNANCHORED_MOMENTUM_VIOLATION",
+          "INV-CG-02_PHASE_VELOCITY_MOMENTUM_CEILING_EXCEEDED"
+        ]
+      },
+      "M2_EHD_BIEFELD_BROWN_IN_HARD_VACUUM": {
+        "assigned_register": "REGISTER_I",
+        "force_per_watt_n_w": 0.00015,
+        "hard_veto": true,
+        "landauer_floor_j": 3.5466202225022446e-18,
+        "mechanism_kind": "EHD_CORONA_ION_WIND",
+        "momentum_residual_n": 0.0,
+        "name": "M2_EHD_BIEFELD_BROWN_IN_HARD_VACUUM",
+        "supported_mass_mg_at_1g": 152.957432,
+        "veto_reasons": [
+          "INV-CG-03_FLUID_MECHANISM_CLAIMED_IN_HARD_VACUUM"
+        ]
+      },
+      "M3_TWIN_ANCHOR_40KHZ_GORKOV_AIR_1G": {
+        "assigned_register": "REGISTER_T",
+        "force_per_watt_n_w": 5.25e-06,
+        "hard_veto": false,
+        "landauer_floor_j": 3.5466202225022446e-18,
+        "mechanism_kind": "ACOUSTIC_GORKOV_TWIN",
+        "momentum_residual_n": 0.0,
+        "name": "M3_TWIN_ANCHOR_40KHZ_GORKOV_AIR_1G",
+        "supported_mass_mg_at_1g": 4.282808,
+        "veto_reasons": []
+      },
+      "M4_TWIN_ANCHOR_1550NM_VACUUM_TWEEZER": {
+        "assigned_register": "REGISTER_T",
+        "force_per_watt_n_w": 6.671e-09,
+        "hard_veto": false,
+        "landauer_floor_j": 3.5466202225022446e-18,
+        "mechanism_kind": "OPTICAL_DIPOLE_TWIN",
+        "momentum_residual_n": 0.0,
+        "name": "M4_TWIN_ANCHOR_1550NM_VACUUM_TWEEZER",
+        "supported_mass_mg_at_1g": 0.001361,
+        "veto_reasons": []
+      }
+    },
+    "four_arm_1g_trajectory_benchmark": {
+      "ARM_0_UNANCHORED_CLOSED_BOX": {
+        "arm_id": "ARM_0_UNANCHORED_CLOSED_BOX",
+        "final_z_mm": -69.0973,
+        "holds_against_1g": false,
+        "max_momentum_residual_n": 0.0,
+        "rms_tracking_error_mm": 31.8573,
+        "steerable_control_locked": false,
+        "target_final_z_mm": 1.5
+      },
+      "ARM_1_SINGLE_ANCHOR_UNILATERAL": {
+        "arm_id": "ARM_1_SINGLE_ANCHOR_UNILATERAL",
+        "final_z_mm": 43.236,
+        "holds_against_1g": false,
+        "max_momentum_residual_n": 0.0,
+        "rms_tracking_error_mm": 15.0819,
+        "steerable_control_locked": false,
+        "target_final_z_mm": 1.5
+      },
+      "ARM_2_STATIC_TWIN_ANCHOR_HALT_ONLY": {
+        "arm_id": "ARM_2_STATIC_TWIN_ANCHOR_HALT_ONLY",
+        "final_z_mm": -0.1919,
+        "holds_against_1g": true,
+        "max_momentum_residual_n": 0.0,
+        "rms_tracking_error_mm": 1.2804,
+        "steerable_control_locked": false,
+        "target_final_z_mm": 1.5
+      },
+      "ARM_3_FALCON_TWIN_INTERCOM_CONTROL": {
+        "arm_id": "ARM_3_FALCON_TWIN_INTERCOM_CONTROL",
+        "final_z_mm": 1.5157,
+        "holds_against_1g": true,
+        "max_momentum_residual_n": 0.0,
+        "rms_tracking_error_mm": 0.0484,
+        "steerable_control_locked": true,
+        "target_final_z_mm": 1.5
+      }
+    },
+    "twin_white_hole_cavity": {
+      "analog_hawking_temp_k": 4.7276e-10,
+      "single_horizon_escaped_right": true,
+      "single_horizon_x_final_m": 0.142709,
+      "twin_cavity_confined": true,
+      "twin_cavity_steered_center_m": 0.0006,
+      "twin_cavity_x_final_m": 0.0006,
+      "twin_wkb_compression_ratio": 19.8742
+    },
+    "two_tier_bom_summary": {
+      "TIER_A_V5_BENCHTOP_TWIN_GORKOV_1G": {
+        "closed_loop_latency_ns": 185.0,
+        "control_oversampling_ratio": 135.14,
+        "sub_window_verified": true,
+        "total_cost_eur": 4650
+      },
+      "TIER_B_V5_VACUUM_1550NM_HORIZON_GRADIOMETER": {
+        "closed_loop_latency_ns": 95.0,
+        "control_oversampling_ratio": 526.32,
+        "sub_window_verified": true,
+        "total_cost_eur": 64500
+      }
+    },
+    "vertical_twin_gradiometer_1m": {
+      "baseline_dz_m": 1.0,
+      "fractional_gravitational_redshift": 1.0911369672198217e-16,
+      "q14_seismic_cmrr_db": 84.2884,
+      "tidal_gradient_accel_m_s2": 3.086e-06,
+      "tidal_gradient_eotvos": 3086.0
+    }
+  },
+  "passed": true,
+  "schema": "PQMS-QRAD-CE-V5-TWIN-ANCHOR-HORIZON-RECEIPT-V1",
+  "signature_mode": "HYBRID_ECDSA_P256_ML-DSA-65",
+  "v5_rtl_and_lean4": {
+    "icarus_8of8_tb_pass": true,
+    "lean_compiled": true,
+    "passed": true,
+    "v5_lean_sha256": "a0dd3b5b298de7800ec9726b036a8db37c60da524300ff80845a11d44d013f3a",
+    "v5_rtl_sha256": "d5dd5aac7ccc3635eb53664e08c42a9c78b2ec839fcc705e5ddfbb123c09dfdf",
+    "verilator_wall_clean": true,
+    "zero_sorry": true
+  }
+}

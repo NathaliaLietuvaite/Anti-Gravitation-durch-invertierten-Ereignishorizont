@@ -16,19 +16,19 @@
   "github_math_guard": {
     "checked_files": [
       "README.md",
-      "QRAD-CE-V4.md",
-      "QRAD-CE-V4-Appendix-B.md",
+      "QRAD-CE-V5.md",
       "2025/README.md",
       "archive/README.md",
-      "rtl/README.md"
+      "rtl/README.md",
+      "formal_lean4/README.md"
     ],
     "passed": true
   },
   "hygiene_audit": {
     "error_count": 0,
-    "markdown_files_audited": 27,
+    "markdown_files_audited": 29,
     "passed": true,
-    "relative_links_verified": 66
+    "relative_links_verified": 77
   },
   "module_telemetry_audit": {
     "all_modules_verified": true,
@@ -42,5 +42,14 @@
   "pq_hybrid_active": true,
   "schema": "PQMS-AGH-BASELINE-FALCON-V702-ALIGNMENT-V1",
   "signature_mode": "HYBRID_ECDSA_P256_ML-DSA-65",
-  "signature_proof_sha256": "d05b12d9f89ca751738a205884d77b5f95f41a9393be050ceb1a2060e2d47c98"
+  "signature_proof_sha256": "6ec87e07fb28c4fc1775c69679a1354686f83882c83ae67e15bff2d2a04a9b4b",
+  "v5_rtl_and_lean4_audit": {
+    "icarus_8of8_tb_pass": true,
+    "lean_compiled": true,
+    "passed": true,
+    "v5_lean_sha256": "a0dd3b5b298de7800ec9726b036a8db37c60da524300ff80845a11d44d013f3a",
+    "v5_rtl_sha256": "d5dd5aac7ccc3635eb53664e08c42a9c78b2ec839fcc705e5ddfbb123c09dfdf",
+    "verilator_wall_clean": true,
+    "zero_sorry": true
+  }
 }

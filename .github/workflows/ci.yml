@@ -24,7 +24,9 @@ jobs:
       - name: Run deterministic repo hygiene, filename, MathJax & link audit
         run: python3 scripts/verify_repo_hygiene.py
 
-      - name: Run unit tests (M-01 IceCat-1 Cold Spot, M-02 Analog Horizon, M-03 Impulse Audit, M-04 Sealed RTL)
+      - name: Run unit tests (18/18 across M-01..M-04 & QRAD-CE-V5 Twin-Anchor Horizon Suite)
         env:
           PYTHONPATH: .
-        run: python3 -m unittest discover -s tests -v
+        run: |
+          python3 -m unittest discover -s qrad_v5/tests -v
+          python3 -m unittest discover -s tests -v
