@@ -54,7 +54,28 @@
 
 ---
 
-## 4. Quick Start & Complete Reproduction
+## 4. Real-World Experimental Boundaries & Canonical `L0 → L3` Renormalization Reference
+
+To keep the flagship specification [`QRAD-CE-V5.md`](./QRAD-CE-V5.md) (`REV-1.1`) bit-frozen on its verified equations, `Lean 4` theorems, `Q2.14` RTL, and catalog BOMs while foregrounding experimental noise-floor boundaries and intuitive coarse-graining (`INV-V12-02` bridge to [`QMK-RVC-V12`](https://github.com/NathaliaLietuvaite/Quantenfeld-Materie-Kondensator-QMK/blob/main/QMK-RVC-V12.md)):
+
+### 4.1 Three Explicit Experimental & Metrological Scope Boundaries (`REGISTER_D / REGISTER_T`)
+
+1. **`84.29 dB` CMRR Is the Digital `Q2.14` Quantization Ceiling (Not Guaranteed Uncalibrated Physical CMRR):** In [`rtl/qrad_v5_twin_anchor_horizon_ctrl.sv`](./rtl/qrad_v5_twin_anchor_horizon_ctrl.sv), `20 log10(2^14) = 84.29 dB` defines the `1-LSB` fixed-point digital subtraction floor. In physical hardware, achieved common-mode seismic rejection is bounded upstream by mechanical flexure symmetry, transducer/photodiode gain matching, thermal baseline drift, and photon shot noise.
+2. **`3,086 Eötvös` (`3.086 µm/s²` over `Δz = 1.0 m`) Proof-Mass Noise Budget:** Resolving Earth's WGS84 vertical free-air tidal gradient across two vertically separated proof masses requires sub-`µm/s²` differential acceleration sensitivity — demanding active seismic isolation, matched proof-mass suspension $`\omega_0`$, thermal Brownian-noise budgeting, and multi-second coherent integration beyond raw single-cycle `Q2.14` subtraction.
+3. **Externally Driven, Dispersion-Saturated Analogue White-Hole Cavities & Vacuum Mass Limits:** The `19.87×` WKB compression in [`qrad_v5/twin_horizon_levitation_sil.py`](./qrad_v5/twin_horizon_levitation_sil.py) models an **externally pumped** analogue dispersion cavity (Unruh 1981; Philbin *et al.* 2008) where higher-order dispersion and nonlinear loss saturate pile-up without modifying spacetime curvature or extracting free energy. Likewise, `1.50 mg` `1g` levitation holds exclusively for `Tier A-V5` (`40 kHz` air Gorkov trap), whereas `< 10⁻⁵ Pa` hard-vacuum `1550 nm` optical trapping (`Tier B-V5`, `2.0 W`) is bounded strictly to microgram/nanogram dielectric particles (`1.36 µg` perfect-mirror ceiling; `~68–204 ng` for $`\text{SiO}_2`$ at $`Q_{\mathrm{axial}} \approx 0.1\text{–}0.3`$).
+
+### 4.2 Canonical `L0 → L3` Renormalization Benchmark (*"Ping-Pong Ball in a Phase Bowl / Sendung mit der Maus"* Projection)
+
+| Level | Target Audience / Substrate | Exact Statement of the Same `QRAD-CE-V5` Physical Law | Preserved Hard Vetoes (`HARD_VETO` Monotonicity) |
+| :---: | :--- | :--- | :--- |
+| **`L0`** | `Lean 4.36.0` & `100 MHz` `Q2.14` RTL | $`\vec{F}_{\mathrm{pay}} + \vec{F}_{\mathrm{anc}} + \dot{\vec{p}}_{\mathrm{field}} = \mathbf{0}`$; `dac_a + dac_b == 0` at `dphi == 0`; `!anchor_recoil_ok_i \|\| (span == 0) -> gan_fet_odos_veto_n = 0`. | `INV-CG-01..04` · `INV-TW-01..03` (`REGISTER_M`) |
+| **`L1`** | Wave Mechanics & Analogue Gravity | Standing-wave Twin potential $`U(z, \Delta\phi_{AB})`$ ($`k_z = 57.65\text{ mN/m} > 0`$) steers `1.50 mg` against `1g` (`48.4 µm` RMS); Twin White-Hole horizons confine rays at `19.87×` WKB compression. | `INV-CG-01..04` · `INV-TW-01..03` (`REGISTER_T`) |
+| **`L2`** | Laboratory & FPGA Systems Engineering | `Tier A-V5` (`€4,650`, `205 ns` elec / `315 µs` acoustic, `101.7×` mech. oversampling) levitates `mg` spheres in air; `Tier B-V5` (`€64,500`, `< 10⁻⁵ Pa`) traps `ng–µg` silica & reads proof-mass gradients. | `INV-CG-01..04` · `INV-TW-01..03` (`REGISTER_D`) |
+| **`L3`** | **Intuitive Didactic Projection** (*"Sendung mit der Maus"*) | **Stell dir vor, du willst einen leichten Ball frei in der Luft halten:** Ein einzelner Ventilator von unten bläst ihn seitlich oder nach oben weg (*1 Anker = kein Käfig*). Zwei gegenüberliegende Schallgeber im exakten Gegentakt bauen dagegen eine unsichtbare **Druckschale** in der Luft, in der der Ball ruhig liegt (*Zwillingsanker = Halt*). Verschiebst du den Takt zwischen oben und unten winzig schnell (`100 MHz`-Regler), wandert die Schale sanft nach oben oder unten (*Kontrolle*). **Aber gezaubert wird nirgends:** Der Labortisch unter dem Gerät drückt exakt um das Gewicht des Balls stärker nach unten (`INV-CG-01`), und pumpt man die Luft ab (Vakuum), trägt kein Schall und kein Ionenwind mehr (`INV-CG-03`) — dann hilft nur noch Laserlicht, und das trägt nur winzige Staubkörnchen (`ng–µg`). | **Alle Verbotsgrenzen bleiben aktiv:** Kein reaktionsloser Schub (`INV-CG-01`), kein Ionenwind/Schall im Vakuum (`INV-CG-03`), keine Freie Energie (`INV-CG-04`). |
+
+---
+
+## 5. Quick Start & Complete Reproduction
 
 ```bash
 git clone https://github.com/NathaliaLietuvaite/Anti-Gravitation-durch-invertierten-Ereignishorizont.git
@@ -73,7 +94,7 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-## 5. License
+## 6. License
 
 Distributed under the **MIT Open Source License** (Universal Heritage Class). See [`LICENSE.txt`](./LICENSE.txt) and [`LICENSE`](./LICENSE).
 

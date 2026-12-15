@@ -28,7 +28,7 @@
     "error_count": 0,
     "markdown_files_audited": 29,
     "passed": true,
-    "relative_links_verified": 77
+    "relative_links_verified": 80
   },
   "module_telemetry_audit": {
     "all_modules_verified": true,
@@ -42,7 +42,7 @@
   "pq_hybrid_active": true,
   "schema": "PQMS-AGH-BASELINE-FALCON-V702-ALIGNMENT-V1",
   "signature_mode": "HYBRID_ECDSA_P256_ML-DSA-65",
-  "signature_proof_sha256": "139aaee64ee1c9307fba7784fc5ca4e084c6756658a96910fd7520135b77e796",
+  "signature_proof_sha256": "fd912db4df146601ec4be452613f4a28937134531e06b91963da4f2e06e2823d",
   "v5_rtl_and_lean4_audit": {
     "icarus_8of8_tb_pass": true,
     "lean_compiled": true,
