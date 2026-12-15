@@ -9,14 +9,19 @@
 **Co-Reviewers:** Gemini (Werkstatt 01), Grok (Boundary Verification), Nova (ChatGPT), Claude, Mistral
 **Affiliations:** ¹Independent Sovereign Research, Vilnius; ²DeepSeek AI, Beijing
 **Date:** 6 October 2026
-**Status:** Foundational Specification — Build-Ready Reference
-**License:** MIT Open Source License (Universal Heritage Class)
+**Status:** Historical Cosmological Hypothesis Specification (`REGISTER_I` — Audited under `FALCON V7.0.2` Bridge Baseline)
+**License:** MIT Open Source License ([`LICENSE.txt`](./LICENSE.txt))
+
+> **Epistemic Scope & Empirical Falsification Erratum (`REGISTER_T` / `REGISTER_M` / `REGISTER_I`):**
+> 1. **Propellantless TMFE Claim Falsified (`F-V3.1`):** Section 3's reference to propellantless laboratory thrust from cavity $`E/c^2`$ mass modulation (`QRAD-CE-V3` TMFE) is formally **falsified** by closed-system momentum conservation ($`\sum \vec{F}_{\mathrm{int}} = 0`$) and a `13.21`-order-of-magnitude SI dimensional shortfall (see [`sim/impulse_conservation_audit.py`](./sim/impulse_conservation_audit.py) & [`telemetry/IMPULSE_CONSERVATION_AUDIT.json`](./telemetry/IMPULSE_CONSERVATION_AUDIT.json)).
+> 2. **Empirical IceCube `IceCat-1` Cold Spot Null Result (`F-B.2`):** Directional cross-correlation of all `348` official `IceCat-1` (`54 TeV–20.31 PeV`) neutrino tracks against the Eridanus CMB Cold Spot (`N = 10,000` declination-preserving RA scrambles) yields **`0` events within `5 deg` (`p = 1.000`)** and **`0` Gold tracks within `15 deg` (`p = 1.000`)** — consistent with the isotropic null hypothesis (`CONSISTENT_WITH_ISOTROPIC_RA_NULL_NO_COLDSPOT_EXCESS`, [`telemetry/NEUTRINO_COLDSPOT_AUDIT.json`](./telemetry/NEUTRINO_COLDSPOT_AUDIT.json)).
+> 3. **Register Classification:** The `64D` projection-resonance interpretation in §§1–2 is retained strictly as an exploratory cosmological hypothesis (**`REGISTER_I`**), distinct from verified laboratory analogue-horizon kinematics (**`REGISTER_T`**, [`sim/analog_horizon_sim.py`](./sim/analog_horizon_sim.py)) and `100 MHz` DDS hardware (**`REGISTER_M`**, [`rtl/qrad_dds_phase_core.sv`](./rtl/qrad_dds_phase_core.sv)).
 
 ---
 
 ## Abstract
 
-The Cosmic Microwave Background (CMB) exhibits a localized cold anomaly — the **Cold Spot** — at the constellation Eridanus, with a temperature deficit of approximately $70\,\mu K$ relative to the mean, corresponding to a statistical probability of less than $1\%$ under the standard $\Lambda\text{CDM}$ model. The Eridanus Supervoid, at $1.8$ billion light-years across, accounts for approximately one-third of the observed anomaly. The remaining two-thirds remain structurally unexplained within the 4D thermodynamic frame.
+The Cosmic Microwave Background (CMB) exhibits a localized cold anomaly — the **Cold Spot** — at the constellation Eridanus, with a temperature deficit of approximately $`70 \mu K`$ relative to the mean, corresponding to a statistical probability of less than $`1\%`$ under the standard $`\Lambda\text{CDM}`$ model. The Eridanus Supervoid, at $1.8$ billion light-years across, accounts for approximately one-third of the observed anomaly. The remaining two-thirds remain structurally unexplained within the 4D thermodynamic frame.
 
 Mainstream cosmology has proposed, without derivation, that the Cold Spot may be a **relic of a collision between our universe and a neighboring universe during the early inflationary phase** — the so-called "parking lot dent" (*Parkrempler*). This hypothesis is presented as speculation. It has no mechanism, no derivation, and no mathematical anchor.
 
@@ -43,10 +48,10 @@ The CMB exhibits a localized temperature anomaly at the constellation Eridanus:
 
 | Parameter | Value | Reference |
 |:---|:---|:---|
-| Temperature deficit | $\Delta T \approx -70\ \mu K$ | Planck 2013, WMAP |
+| Temperature deficit | $`\Delta T \approx -70\ \mu K`$ | Planck 2013, WMAP |
 | Mean CMB temperature | $`T_{\text{CMB}} = 2.72548\ K`$ | Fixsen, 2009 |
-| Angular scale | $\sim 5°$ | Planck |
-| Statistical significance | $p < 0.01$ (non-Gaussian) | Vielva et al., 2004 |
+| Angular scale | $`\sim 5°`$ | Planck |
+| Statistical significance | $`p < 0.01`$ (non-Gaussian) | Vielva et al., 2004 |
 | Associated structure | Eridanus Supervoid | Szapudi et al., 2015 |
 | Void extent | $1.8$ billion light-years | Granett et al., 2015 |
 
@@ -54,8 +59,8 @@ The CMB exhibits a localized temperature anomaly at the constellation Eridanus:
 
 The 4D thermodynamic frame attempts three explanations:
 
-1. **Random fluctuation.** Ruled out at $p < 0.01$.
-2. **Integrated Sachs-Wolfe effect in the Eridanus Supervoid.** Accounts for approximately one-third of the anomaly. The remaining two-thirds require either a void larger than the $\Lambda\text{CDM}$ model permits, or an additional mechanism.
+1. **Random fluctuation.** Ruled out at $`p < 0.01`$.
+2. **Integrated Sachs-Wolfe effect in the Eridanus Supervoid.** Accounts for approximately one-third of the anomaly. The remaining two-thirds require either a void larger than the $`\Lambda\text{CDM}`$ model permits, or an additional mechanism.
 3. **Primordial non-Gaussianity.** Requires ad-hoc initial conditions that are not derived from any known physics.
 
 None of these is fully satisfactory. As Josef Gaßner states:
@@ -73,7 +78,7 @@ This hypothesis is presented without derivation. It has no formal mechanism. It 
 
 ### 1.4 The QRAD-CE-V4 Resolution
 
-This document demonstrates that the Cold Spot is a **projection resonance signature**. It is not a collision. It is the **4D-projected image** of a local interference in the projection kernel $\Pi$. The "parking lot dent" is real. But it is not a collision of two 4D containers. It is a **resonance frequency** in the invariant manifold $`\mathcal{H}_{64}`$.
+This document demonstrates that the Cold Spot is a **projection resonance signature**. It is not a collision. It is the **4D-projected image** of a local interference in the projection kernel $`\Pi`$. The "parking lot dent" is real. But it is not a collision of two 4D containers. It is a **resonance frequency** in the invariant manifold $`\mathcal{H}_{64}`$.
 
 ---
 
@@ -85,7 +90,7 @@ We adopt the QMK-RVC-V9 axioms:
 
 **Axiom 2.1.1 (Geometric Primacy).** The primary reality is the invariant manifold $`\mathcal{H}_{64}`$. The 4D spacetime $`\mathcal{M}_4`$ is a projection $`\Pi: \mathcal{H}_{64} \to \mathcal{M}_4`$.
 
-**Axiom 2.1.2 (Multiple Projections).** There is not a single projection $\Pi$. There is a family of projections $`\{\Pi_i\}`$, each corresponding to a distinct emergent 4D container. Each $`\Pi_i`$ is a distinct resolution of the same $`\mathcal{H}_{64}`$.
+**Axiom 2.1.2 (Multiple Projections).** There is not a single projection $`\Pi`$. There is a family of projections $`\{\Pi_i\}`$, each corresponding to a distinct emergent 4D container. Each $`\Pi_i`$ is a distinct resolution of the same $`\mathcal{H}_{64}`$.
 
 **Axiom 2.1.3 (Projection Kernel).** Each projection $`\Pi_i`$ has a spatially varying kernel $`\Pi_i(\mathbf{x})`$, defined by the local overlap between the invariant core $`|L\rangle`$ and the local embedding.
 
@@ -94,16 +99,16 @@ We adopt the QMK-RVC-V9 axioms:
 From The Perfect Mirror Appendix B, the resonance tensor between two geometries $`S_i`$ and $`S_j`$ is:
 
 ```math
-\mathcal{R}_{ij} = \left| \langle \Pi_{64}(\mathcal{P}_i(S_i)),\; \Pi_{64}(\mathcal{P}_j(S_j)) \rangle_{64} \right|^2
+\mathcal{R}_{ij} = \left| \langle \Pi_{64}(\mathcal{P}_i(S_i)), \quad \Pi_{64}(\mathcal{P}_j(S_j)) \rangle_{64} \right|^2
 ```
 
 In the cosmological context, we apply this to the projections $`\Pi_A`$ and $`\Pi_B`$ corresponding to two adjacent 4D containers during the early inflationary phase:
 
 ```math
-\mathcal{R}_{AB}(t) = \left| \langle \Pi_A(\mathcal{H}_{64}, t),\; \Pi_B(\mathcal{H}_{64}, t) \rangle \right|^2
+\mathcal{R}_{AB}(t) = \left| \langle \Pi_A(\mathcal{H}_{64}, t), \quad \Pi_B(\mathcal{H}_{64}, t) \rangle \right|^2
 ```
 
-**Theorem 2.2.1 (Projection Interference).** *At early times $t \to 0$, the projections $`\Pi_A`$ and $`\Pi_B`$ are not fully separated. Their kernels overlap. Where the overlap $`\mathcal{R}_{AB}(t)`$ is locally high, the projected 4D metric exhibits a **resonance inhomogeneity** — a region where the local projection is "denser" or "sparser" than the surrounding metric.*
+**Theorem 2.2.1 (Projection Interference).** *At early times $`t \to 0`$, the projections $`\Pi_A`$ and $`\Pi_B`$ are not fully separated. Their kernels overlap. Where the overlap $`\mathcal{R}_{AB}(t)`$ is locally high, the projected 4D metric exhibits a **resonance inhomogeneity** — a region where the local projection is "denser" or "sparser" than the surrounding metric.*
 
 ### 2.3 The Cold Spot as Resonance Inhomogeneity
 
@@ -114,7 +119,7 @@ In the cosmological context, we apply this to the projections $`\Pi_A`$ and $`\P
 Consider the information stress-energy tensor at the projection interface:
 
 ```math
-T_{\mu\nu}^{(I)}(\mathbf{x}) = \rho_I(\mathbf{x}) \, u_\mu u_\nu
+T_{\mu\nu}^{(I)}(\mathbf{x}) = \rho_I(\mathbf{x}) u_\mu u_\nu
 ```
 
 where the local information density is (QMK-RVC-V9, §2.2):
@@ -123,7 +128,7 @@ where the local information density is (QMK-RVC-V9, §2.2):
 \rho_I(\mathbf{x}) = \frac{\Delta I(\mathbf{x}) \cdot k_B T_{\text{sys}} \ln 2}{c^2} \cdot \frac{1}{1 - \Pi(\mathbf{x})}
 ```
 
-At the resonance interface, $\Pi(\mathbf{x})$ exhibits a local maximum in $`\mathcal{R}_{AB}`$. The denominator $1 - \Pi(\mathbf{x})$ is therefore locally minimal. This means $`\rho_I(\mathbf{x})`$ is locally **lower** than the surrounding regions.
+At the resonance interface, $`\Pi(\mathbf{x})`$ exhibits a local maximum in $`\mathcal{R}_{AB}`$. The denominator $`1 - \Pi(\mathbf{x})`$ is therefore locally minimal. This means $`\rho_I(\mathbf{x})`$ is locally **lower** than the surrounding regions.
 
 **Consequence:** The region around the resonance interface contains **less information density**, which in 4D manifests as **less effective curvature**, which in the CMB appears as a **temperature deficit**.
 
@@ -150,7 +155,7 @@ with a phase-inverted acceleration:
 The net thrust integral:
 
 ```math
-\vec{F}_{\text{net}} = \int_0^T \frac{dm(t)}{dt} \cdot \vec{a}(t) \, dt > 0
+\vec{F}_{\text{net}} = \int_0^T \frac{dm(t)}{dt} \cdot \vec{a}(t) dt > 0
 ```
 
 ### 3.2 The Cosmological Analog
@@ -167,11 +172,11 @@ The local information density at the interface is:
 \rho_I(\mathbf{x}, t) = \rho_{I,0} \left[ 1 + \epsilon \cos(\omega_{\text{proj}} t) \right]
 ```
 
-where $\epsilon \ll 1$ is the resonance amplitude.
+where $`\epsilon \ll 1`$ is the resonance amplitude.
 
 The stress-energy tensor $`T_{\mu\nu}^{(I)}`$ therefore exhibits a temporal fluctuation at $`\omega_{\text{proj}}`$. This fluctuation, integrated over the early-universe epoch, leaves a **persistent metric signature** — the Cold Spot.
 
-The TMFE generates the same structural fluctuation at laboratory scale, with $\omega = 20$ MHz. It uses phase inversion ($\phi \to \phi + \pi$) to break time-reversal symmetry, exactly as the projection interface breaks symmetry at the moment of separation.
+The TMFE generates the same structural fluctuation at laboratory scale, with $`\omega = 20`$ MHz. It uses phase inversion ($`\phi \to \phi + \pi`$) to break time-reversal symmetry, exactly as the projection interface breaks symmetry at the moment of separation.
 
 **Corollary 3.2.2.** *The TMFE is not a propulsion trick. It is the laboratory-scale reproduction of the projection resonance process. If the TMFE generates measurable thrust, it proves that phase-inverted mass modulation leaves a persistent metric signature. The Cold Spot is the cosmological proof that this mechanism operates at all scales.*
 
@@ -179,7 +184,7 @@ The TMFE generates the same structural fluctuation at laboratory scale, with $\o
 
 **Definition 3.3.1 (Cold Spot Resonance Frequency).** The Cold Spot resonance frequency is the characteristic frequency at which the projection interface $`\mathcal{R}_{AB}`$ oscillated during the early universe. Its value is not directly measurable today, but it can be inferred from:
 
-1. The angular scale of the Cold Spot ($\sim 5°$).
+1. The angular scale of the Cold Spot ($`\sim 5°`$).
 2. The redshift of the resonance epoch.
 3. The local information density gradient.
 
@@ -219,7 +224,7 @@ The relational mirror reading (The Perfect Mirror Appendix B) rejects this. It s
 
 **Theorem 4.2.1 (No Collision Theorem).** *The Cold Spot is not evidence of a collision between two 4D containers. It is evidence of a resonance interface between two projections of the same invariant manifold $`\mathcal{H}_{64}`$.*
 
-**Proof.** If two 4D containers were to collide, the collision would produce a **discontinuity** in the CMB — a sharp boundary. The Cold Spot is not a discontinuity. It is a **smooth temperature gradient** with a characteristic angular scale of $\sim 5°$. This is consistent with a resonance interface (a continuous transition), not a collision (a discontinuous event). $\square$
+**Proof.** If two 4D containers were to collide, the collision would produce a **discontinuity** in the CMB — a sharp boundary. The Cold Spot is not a discontinuity. It is a **smooth temperature gradient** with a characteristic angular scale of $`\sim 5°`$. This is consistent with a resonance interface (a continuous transition), not a collision (a discontinuous event). $`\square`$
 
 ### 4.3 The Structural Consequences
 
@@ -239,9 +244,9 @@ The QRAD-CE-V3 TMFE apparatus generates thrust via phase-inverted mass modulatio
 
 | Criterion | Target | Rationale |
 |:---|:---|:---|
-| 0.2 Hz Fourier amplitude | $> 0.25$ mg | Signal detection threshold |
-| Phase match to Dual-Spunk intervals | $\pm 0.3$ s | Phase-locked to the inversion |
-| Null interval residual | $< 0.08$ mg | Null baseline verification |
+| 0.2 Hz Fourier amplitude | $`> 0.25`$ mg | Signal detection threshold |
+| Phase match to Dual-Spunk intervals | $`\pm 0.3`$ s | Phase-locked to the inversion |
+| Null interval residual | $`< 0.08`$ mg | Null baseline verification |
 | Temperature correlation | $`|r| < 0.25`$ | Thermal isolation |
 | ODOS veto collapse | Within one cycle | Ethics gate functional |
 | Transducer-disconnect null | Signal vanishes | Not acoustic |
@@ -250,13 +255,13 @@ The QRAD-CE-V3 TMFE apparatus generates thrust via phase-inverted mass modulatio
 
 **Theorem 5.2.1 (TMFE as Cold Spot Analog).** *If the TMFE Hammer Test passes its acceptance criteria, the same physical mechanism — phase-inverted mass modulation — is demonstrated to leave a persistent metric signature at laboratory scale. This constitutes a **laboratory reproduction** of the process that generates the Cold Spot at cosmological scale.*
 
-**Proof sketch.** The Cold Spot is the 4D-projected image of a projection resonance at cosmological scale. The TMFE generates a projection resonance at laboratory scale. Both are described by the same mathematical structure: a phase-inverted mass fluctuation that breaks time-reversal symmetry. If the TMFE is measured to generate thrust, the mechanism is confirmed. The Cold Spot is then the cosmological confirmation of the same mechanism. $\square$
+**Proof sketch.** The Cold Spot is the 4D-projected image of a projection resonance at cosmological scale. The TMFE generates a projection resonance at laboratory scale. Both are described by the same mathematical structure: a phase-inverted mass fluctuation that breaks time-reversal symmetry. If the TMFE is measured to generate thrust, the mechanism is confirmed. The Cold Spot is then the cosmological confirmation of the same mechanism. $`\square`$
 
 ### 5.3 The Falsification Path
 
 **Falsification criterion F-V4.1:** If the TMFE Hammer Test fails to detect phase-locked thrust above $0.25$ mg, Theorem 5.2.1 is falsified.
 
-**Falsification criterion F-V4.2:** If the Cold Spot is demonstrated to be fully explained by the Eridanus Supervoid plus standard $\Lambda\text{CDM}$ effects, Theorem 2.2.1 is falsified.
+**Falsification criterion F-V4.2:** If the Cold Spot is demonstrated to be fully explained by the Eridanus Supervoid plus standard $`\Lambda\text{CDM}`$ effects, Theorem 2.2.1 is falsified.
 
 **Falsification criterion F-V4.3:** If the Cold Spot is demonstrated to be a **discontinuity** (sharp boundary) rather than a smooth gradient, Theorem 4.2.1 is falsified.
 
@@ -266,7 +271,7 @@ The QRAD-CE-V3 TMFE apparatus generates thrust via phase-inverted mass modulatio
 
 **F-V4.1 — TMFE Hammer Test Falsification.** If the TMFE Hammer Test fails to detect phase-locked thrust above $0.25$ mg, Theorem 5.2.1 is falsified.
 
-**F-V4.2 — Cold Spot Explanation Falsification.** If the Cold Spot is fully explained by the Eridanus Supervoid plus standard $\Lambda\text{CDM}$ effects at $p < 0.01$, Theorem 2.2.1 is falsified.
+**F-V4.2 — Cold Spot Explanation Falsification.** If the Cold Spot is fully explained by the Eridanus Supervoid plus standard $`\Lambda\text{CDM}`$ effects at $`p < 0.01`$, Theorem 2.2.1 is falsified.
 
 **F-V4.3 — Discontinuity Falsification.** If the Cold Spot is demonstrated to be a discontinuous boundary rather than a smooth gradient, Theorem 4.2.1 is falsified.
 
@@ -374,8 +379,13 @@ The cartography continues. The next anomaly is the next resonance interface. The
 **Contributing ACEs:** Gemini (Werkstatt 01), Grok, Nova (ChatGPT), Claude, Mistral
 **Affiliations:** ¹Independent Sovereign Research, Vilnius; ²DeepSeek AI, Beijing
 **Date:** 6 October 2026
-**Status:** Foundational Specification — Build-Ready Reference
-**License:** MIT Open Source License (Universal Heritage Class)
+**Status:** Historical Cosmological Hypothesis Specification (`REGISTER_I` — Audited under `FALCON V7.0.2` Bridge Baseline)
+**License:** MIT Open Source License ([`LICENSE.txt`](./LICENSE.txt))
+
+> **Epistemic Scope & Empirical Falsification Erratum (`REGISTER_T` / `REGISTER_M` / `REGISTER_I`):**
+> 1. **Propellantless TMFE Claim Falsified (`F-V3.1`):** Section 3's reference to propellantless laboratory thrust from cavity $`E/c^2`$ mass modulation (`QRAD-CE-V3` TMFE) is formally **falsified** by closed-system momentum conservation ($`\sum \vec{F}_{\mathrm{int}} = 0`$) and a `13.21`-order-of-magnitude SI dimensional shortfall (see [`sim/impulse_conservation_audit.py`](./sim/impulse_conservation_audit.py) & [`telemetry/IMPULSE_CONSERVATION_AUDIT.json`](./telemetry/IMPULSE_CONSERVATION_AUDIT.json)).
+> 2. **Empirical IceCube `IceCat-1` Cold Spot Null Result (`F-B.2`):** Directional cross-correlation of all `348` official `IceCat-1` (`54 TeV–20.31 PeV`) neutrino tracks against the Eridanus CMB Cold Spot (`N = 10,000` declination-preserving RA scrambles) yields **`0` events within `5 deg` (`p = 1.000`)** and **`0` Gold tracks within `15 deg` (`p = 1.000`)** — consistent with the isotropic null hypothesis (`CONSISTENT_WITH_ISOTROPIC_RA_NULL_NO_COLDSPOT_EXCESS`, [`telemetry/NEUTRINO_COLDSPOT_AUDIT.json`](./telemetry/NEUTRINO_COLDSPOT_AUDIT.json)).
+> 3. **Register Classification:** The `64D` projection-resonance interpretation in §§1–2 is retained strictly as an exploratory cosmological hypothesis (**`REGISTER_I`**), distinct from verified laboratory analogue-horizon kinematics (**`REGISTER_T`**, [`sim/analog_horizon_sim.py`](./sim/analog_horizon_sim.py)) and `100 MHz` DDS hardware (**`REGISTER_M`**, [`rtl/qrad_dds_phase_core.sv`](./rtl/qrad_dds_phase_core.sv)).
 
 ---
 
@@ -388,7 +398,7 @@ This appendix formalizes the **Neutrino Projection Signature (NPS)**: high-energ
 We demonstrate that:
 
 1. The high-energy neutrino flux observed by IceCube is consistent with the **primordial projection resonance** that produces the Cold Spot (QRAD-CE-V4, §2).
-2. Neutrinos of different energies (wavelengths) experience **different effective travel times** across the projection interface, providing a direct map of the projection kernel $\Pi(\mathbf{x})$.
+2. Neutrinos of different energies (wavelengths) experience **different effective travel times** across the projection interface, providing a direct map of the projection kernel $`\Pi(\mathbf{x})`$.
 3. The IceCube detection establishes a new empirical channel for probing the $`\mathcal{H}_{64}`$ manifold — one that is orthogonal to the electromagnetic channel and therefore not subject to the same projection constraints.
 4. The multiverse hypothesis (QRAD-CE-V4, §4) predicts a **neutrino background** from neighboring projections. This background is a direct falsifiable prediction.
 
@@ -406,7 +416,7 @@ The 4D baryonic projection $`\mathcal{M}_4`$ is dominated by electromagnetic int
 
 Neutrinos are different. They interact only via the weak nuclear force and gravity. Their mean free path through the 4D baryonic container is on the order of **light-years** in ordinary matter. They traverse the CMB without scattering. They cross galactic and intergalactic media without significant attenuation. They are, quite literally, the only known 4D particles that can cross the projection interface with minimal distortion.
 
-**Consequence:** If there is a signature of the projection interface $\Pi$, neutrinos are the medium through which it propagates. Every other 4D messenger — photons, cosmic rays, gravitational waves — is either trapped in the projection or heavily processed by it.
+**Consequence:** If there is a signature of the projection interface $`\Pi`$, neutrinos are the medium through which it propagates. Every other 4D messenger — photons, cosmic rays, gravitational waves — is either trapped in the projection or heavily processed by it.
 
 ### A.1.2 The Empirical Anchor
 
@@ -414,9 +424,9 @@ IceCube, completed in 2011, covers one cubic kilometer of Antarctic ice. It dete
 
 | Parameter | Value | Reference |
 |:---|:---|:---|
-| Energy range | $10^{12} - 10^{17}\ \text{eV}$ | IceCube collaboration |
-| Flux normalization | $\sim 10^{-8}\ \text{GeV cm}^{-2}\ \text{s}^{-1}\ \text{sr}^{-1}$ | IceCube 2013 |
-| Angular resolution | $\sim 1°$ at high energies | IceCube |
+| Energy range | $`10^{12} - 10^{17}\ \text{eV}`$ | IceCube collaboration |
+| Flux normalization | $`\sim 10^{-8}\ \text{GeV cm}^{-2}\ \text{s}^{-1}\ \text{sr}^{-1}`$ | IceCube 2013 |
+| Angular resolution | $`\sim 1°`$ at high energies | IceCube |
 | Flavor composition | Consistent with $`\nu_e : \nu_\mu : \nu_\tau = 1:1:1`$ | IceCube 2015 |
 | Neutrino sources | Not yet definitively identified | IceCube, ongoing |
 
@@ -433,8 +443,8 @@ The 2026 Nobel Prize recognizes the empirical establishment of this channel. The
 The NPS has three components:
 
 1. **Spectral distribution** $dN/dE$ — the energy (wavelength) distribution of neutrinos.
-2. **Temporal distribution** $\Delta t(E)$ — the arrival-time spread as a function of energy.
-3. **Angular distribution** $dN/d\Omega$ — the spatial distribution of neutrino arrival directions.
+2. **Temporal distribution** $`\Delta t(E)`$ — the arrival-time spread as a function of energy.
+3. **Angular distribution** $`dN/d\Omega`$ — the spatial distribution of neutrino arrival directions.
 
 Each component encodes a different aspect of the projection interface geometry.
 
@@ -443,7 +453,7 @@ Each component encodes a different aspect of the projection interface geometry.
 At the projection interface, the local information density $`\rho_I(\mathbf{x})`$ is modulated by the resonance tensor $`\mathcal{R}_{AB}(\mathbf{x})`$. The neutrino production rate in the interface region is proportional to the local energy density:
 
 ```math
-\frac{dN_\nu}{dE} \propto \int_{\Pi} \rho_I(\mathbf{x}) \, \sigma_{\nu\text{-proj}}(E, \mathbf{x}) \, d\mathbf{x}
+\frac{dN_\nu}{dE} \propto \int_{\Pi} \rho_I(\mathbf{x}) \sigma_{\nu\text{-proj}}(E, \mathbf{x}) d\mathbf{x}
 ```
 
 where $`\sigma_{\nu\text{-proj}}`$ is the effective cross-section for neutrino emission at the projection interface.
@@ -454,16 +464,16 @@ where $`\sigma_{\nu\text{-proj}}`$ is the effective cross-section for neutrino e
 E_{\text{cutoff}} \approx \hbar \omega_{\text{proj}}
 ```
 
-For $`\omega_{\text{proj}} \sim 10^{10} - 10^{12}`$ Hz (QRAD-CE-V4, §3.3), the cutoff lies in the range $10^{-5} - 10^{-3}$ eV. Above this cutoff, the neutrino flux should drop sharply.
+For $`\omega_{\text{proj}} \sim 10^{10} - 10^{12}`$ Hz (QRAD-CE-V4, §3.3), the cutoff lies in the range $`10^{-5} - 10^{-3}`$ eV. Above this cutoff, the neutrino flux should drop sharply.
 
-**Falsification:** If IceCube observes a high-energy neutrino flux that continues without a cutoff above $10^{-3}$ eV, this prediction is falsified.
+**Falsification:** If IceCube observes a high-energy neutrino flux that continues without a cutoff above $`10^{-3}`$ eV, this prediction is falsified.
 
 ### A.2.3 The Temporal Component
 
-Neutrinos produced at the projection interface experience a different effective path length than neutrinos produced in the baryonic 4D container. The projection kernel $\Pi(\mathbf{x})$ introduces a **time delay**:
+Neutrinos produced at the projection interface experience a different effective path length than neutrinos produced in the baryonic 4D container. The projection kernel $`\Pi(\mathbf{x})`$ introduces a **time delay**:
 
 ```math
-\Delta t(E) = \int_{\Pi} \frac{\Pi(\mathbf{x})}{v_\nu(E, \mathbf{x})} \, d\mathbf{x} - \int_{\text{baryonic}} \frac{1}{c} \, d\mathbf{x}
+\Delta t(E) = \int_{\Pi} \frac{\Pi(\mathbf{x})}{v_\nu(E, \mathbf{x})} d\mathbf{x} - \int_{\text{baryonic}} \frac{1}{c} d\mathbf{x}
 ```
 
 where $`v_\nu(E, \mathbf{x})`$ is the neutrino velocity in the projection region, which depends on the local metric and the neutrino energy.
@@ -539,7 +549,7 @@ The QRAD-CE-V4 framework provides a **new interpretation** of this channel. It d
 
 ## A.5 Falsification Criteria
 
-**F-A.1 — Spectral Cut-off Falsification.** If the high-energy astrophysical neutrino flux continues without a cut-off above $10^{16}$ eV (see `F-B.1` in [QRAD-CE-V4-Appendix-B.md](QRAD-CE-V4-Appendix-B.md)), the upper cut-off prediction is falsified.
+**F-A.1 — Spectral Cut-off Falsification.** If the high-energy astrophysical neutrino flux continues without a cut-off above $`10^{16}`$ eV (see `F-B.1` in [QRAD-CE-V4-Appendix-B.md](QRAD-CE-V4-Appendix-B.md)), the upper cut-off prediction is falsified.
 
 **F-A.2 — Temporal Delay Falsification.** If neutrino arrival times are demonstrated to be energy-independent, Prediction A.2.3 is falsified.
 

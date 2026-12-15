@@ -1,0 +1,46 @@
+{
+  "bridge_audit": {
+    "colocated_all_matched": true,
+    "colocated_files_checked": 4,
+    "falcon_v702_ledger_match": true,
+    "ledger_sha256": "080ec54cb44414a58452ce2d948f56e23a43613fe9f3cbb39d09f41bc5a3f5a7"
+  },
+  "constitution_anchors": {
+    "falcon_v702_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+    "node_alpha_v2_sha256": "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c",
+    "qmk_rvc_v12_rev11_sha256": "d625ce569a6717b4b3e085f932997b071522a8d857b5d4abb0f4dcb6f9bd43a3",
+    "worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+  },
+  "date": "2026-12-15",
+  "epistemic_register": "REGISTER_M",
+  "github_math_guard": {
+    "checked_files": [
+      "README.md",
+      "QRAD-CE-V4.md",
+      "QRAD-CE-V4-Appendix-B.md",
+      "2025/README.md",
+      "archive/README.md",
+      "rtl/README.md"
+    ],
+    "passed": true
+  },
+  "hygiene_audit": {
+    "error_count": 0,
+    "markdown_files_audited": 27,
+    "passed": true,
+    "relative_links_verified": 66
+  },
+  "module_telemetry_audit": {
+    "all_modules_verified": true,
+    "icecat1_sha256_verified": true,
+    "m01_coldspot_null_verified": true,
+    "m02_inverted_white_hole_verified": true,
+    "m03_momentum_conservation_verified": true,
+    "m04_rtl_dds_sha256_verified": true
+  },
+  "passed": true,
+  "pq_hybrid_active": true,
+  "schema": "PQMS-AGH-BASELINE-FALCON-V702-ALIGNMENT-V1",
+  "signature_mode": "HYBRID_ECDSA_P256_ML-DSA-65",
+  "signature_proof_sha256": "d05b12d9f89ca751738a205884d77b5f95f41a9393be050ceb1a2060e2d47c98"
+}

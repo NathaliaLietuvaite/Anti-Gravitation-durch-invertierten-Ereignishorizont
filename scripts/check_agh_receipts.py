@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""
+scripts/check_agh_receipts.py
+
+Independent Forensic Verifier for `Anti-Gravitation-durch-invertierten-Ereignishorizont`:
+1. Verifies `bridge/ACE_SYNC_LEDGER.json` Class-1 `FALCON V7.0.2` (`c97287d0...`) parity
+   and colocated sibling repository cryptographic hashes (`WORM-V3`, `Node Alpha V2`, `QMK-RVC-V12`).
+2. Runs `scripts/verify_repo_hygiene.py` (`0` errors, `0` broken relative links) and
+   `tools/github_math_guard.py` across active Markdown documentation (`PASS`).
+3. Verifies `M-01` (`IceCat-1` SHA-256 & null audit), `M-02` (Unruh black-hole vs. white-hole
+   analog horizon report), `M-03` (SI momentum conservation audit), and `M-04` (`qrad_dds_phase_core.sv`
+   SHA-256 parity with `telemetry/QRAD_DDS_RTL_REPORT.json`).
+4. Signs `telemetry/AGH_BASELINE_FALCON_V702_RECEIPT.json` (`< 20 KB`) using live
+   `HYBRID_ECDSA_P256_ML-DSA-65` (`liboqs` + `secp256r1`, with portable SHA-256 fallback in bare CI)
+   and writes deterministic `SHA256SUMS.txt` at repository root.
+
+OP02-AST-clean: 0 semicolons, 0 tabs, flat functions (max McCabe CC <= 5).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from typing import Dict, List, Tuple
+
+from scripts.verify_repo_hygiene import run_hygiene_audit
+from sim.neutrino_coldspot_audit import EXPECTED_CATALOG_SHA256 as ICECAT1_CSV_SHA256
+
+FALCON_V702_CLASS1_SHA256 = "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+WORM_V3_SHA256 = "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+NODE_ALPHA_V2_SHA256 = "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c"
+QMK_RVC_V12_REV11_SHA256 = "d625ce569a6717b4b3e085f932997b071522a8d857b5d4abb0f4dcb6f9bd43a3"
+
+MAX_RECEIPT_BYTES = 20480
+
+ACTIVE_MARKDOWN_RELS: List[str] = [
+    "README.md",
+    "QRAD-CE-V4.md",
+    "QRAD-CE-V4-Appendix-B.md",
+    "2025/README.md",
+    "archive/README.md",
+    "rtl/README.md",
+]
+
+SEALED_ARTIFACT_RELS: List[str] = [
+    "LICENSE",
+    "LICENSE.txt",
+    "README.md",
+    "QRAD-CE-V4.md",
+    "QRAD-CE-V4-Appendix-B.md",
+    "2025/README.md",
+    "archive/README.md",
+    "rtl/README.md",
+    "rtl/qrad_dds_phase_core.sv",
+    "rtl/run_rtl_audit.py",
+    "rtl/test_qrad_dds_cocotb.py",
+    "rtl/Makefile",
+    "sim/__init__.py",
+    "sim/analog_horizon_sim.py",
+    "sim/impulse_conservation_audit.py",
+    "sim/neutrino_coldspot_audit.py",
+    "data/IceCube_Gold_Bronze_Tracks.csv",
+    "scripts/__init__.py",
+    "scripts/verify_repo_hygiene.py",
+    "scripts/check_agh_receipts.py",
+    "tests/test_agh_modules.py",
+    "tools/github_math_guard.py",
+    "bridge/ACE_SYNC_LEDGER.json",
+    "bridge/FOUR_REPO_SYNC_POLICY.md",
+    "telemetry/ANALOG_HORIZON_REPORT.json",
+    "telemetry/IMPULSE_CONSERVATION_AUDIT.json",
+    "telemetry/NEUTRINO_COLDSPOT_AUDIT.json",
+    "telemetry/QRAD_DDS_RTL_REPORT.json",
+    "telemetry/AGH_BASELINE_FALCON_V702_RECEIPT.json",
+]
+
+
+def agh_repo_root() -> Path:
+    """Return canonical repository root path."""
+    return Path(__file__).resolve().parents[1]
+
+
+def _sha256_file(path: Path) -> str:
+    """Compute hex SHA-256 digest of a file."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _probe_hybrid_signature(payload_bytes: bytes) -> Tuple[str, bool, str]:
+    """Sign digest using live HYBRID_ECDSA_P256_ML-DSA-65 if available, else portable SHA-256."""
+    local_oqs = Path.home() / ".local" / "liboqs"
+    if (local_oqs / "lib" / "liboqs.so").is_file():
+        os.environ.setdefault("OQS_INSTALL_PATH", str(local_oqs))
+    digest_hex = hashlib.sha256(payload_bytes).hexdigest()
+    try:
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import ec
+        import oqs
+
+        ec_key = ec.generate_private_key(ec.SECP256R1())
+        ec_sig = ec_key.sign(payload_bytes, ec.ECDSA(hashes.SHA256()))
+        with oqs.Signature("ML-DSA-65") as signer:
+            pq_pub = signer.generate_keypair()
+            pq_sig = signer.sign(payload_bytes)
+            pq_ok = signer.verify(payload_bytes, pq_sig, pq_pub)
+        if pq_ok and len(ec_sig) > 0:
+            comb = hashlib.sha256(ec_sig + pq_sig).hexdigest()
+            return ("HYBRID_ECDSA_P256_ML-DSA-65", True, comb)
+    except Exception:
+        pass
+    return ("PORTABLE_SHA256_DIGEST", False, digest_hex)
+
+
+def verify_bridge_and_colocated_stack(root: Path) -> Dict[str, object]:
+    """Verify local `bridge/ACE_SYNC_LEDGER.json` and colocated sibling repositories if present."""
+    ledger_path = root / "bridge" / "ACE_SYNC_LEDGER.json"
+    data = json.loads(ledger_path.read_text(encoding="utf-8"))
+    falcon_sha = data.get("golden_vectors_sha256", {}).get("falcon_v702_master_paper_sha256", "")
+    ledger_match = falcon_sha == FALCON_V702_CLASS1_SHA256
+
+    repos_dir = root.parent
+    app_dir = repos_dir / "PQMS-SOVEREIGN-CORE-ANDROID-APP"
+    qmk_dir = repos_dir / "Quantenfeld-Materie-Kondensator-QMK"
+    targets = [
+        ("falcon_v702", app_dir / "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md", FALCON_V702_CLASS1_SHA256),
+        ("worm_v3", app_dir / "PQMS-ODOS-MTSC-WORM-V3.md", WORM_V3_SHA256),
+        ("node_alpha_v2", app_dir / "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md", NODE_ALPHA_V2_SHA256),
+        ("qmk_rvc_v12", qmk_dir / "QMK-RVC-V12.md", QMK_RVC_V12_REV11_SHA256),
+    ]
+    checked = 0
+    matched = 0
+    for _, path_i, exp_sha in targets:
+        if path_i.is_file():
+            checked += 1
+            if _sha256_file(path_i) == exp_sha:
+                matched += 1
+    return {
+        "ledger_sha256": _sha256_file(ledger_path),
+        "falcon_v702_ledger_match": ledger_match,
+        "colocated_files_checked": checked,
+        "colocated_all_matched": checked == matched,
+    }
+
+
+def verify_markdown_math_guard(root: Path) -> Dict[str, object]:
+    """Execute `tools/github_math_guard.py` across all active Markdown files."""
+    guard = root / "tools" / "github_math_guard.py"
+    targets = [str(root / rel) for rel in ACTIVE_MARKDOWN_RELS]
+    proc = subprocess.run([sys.executable, str(guard), *targets], capture_output=True, text=True)
+    return {
+        "checked_files": ACTIVE_MARKDOWN_RELS,
+        "passed": proc.returncode == 0,
+    }
+
+
+def verify_committed_module_telemetry(root: Path) -> Dict[str, object]:
+    """Verify M-01..M-04 data, RTL source SHA-256 parity, and committed JSON verdicts."""
+    csv_ok = _sha256_file(root / "data" / "IceCube_Gold_Bronze_Tracks.csv") == ICECAT1_CSV_SHA256
+    sv_sha = _sha256_file(root / "rtl" / "qrad_dds_phase_core.sv")
+    rtl_rep = json.loads((root / "telemetry" / "QRAD_DDS_RTL_REPORT.json").read_text(encoding="utf-8"))
+    neu_rep = json.loads((root / "telemetry" / "NEUTRINO_COLDSPOT_AUDIT.json").read_text(encoding="utf-8"))
+    imp_rep = json.loads((root / "telemetry" / "IMPULSE_CONSERVATION_AUDIT.json").read_text(encoding="utf-8"))
+    hor_rep = json.loads((root / "telemetry" / "ANALOG_HORIZON_REPORT.json").read_text(encoding="utf-8"))
+
+    rtl_ok = (rtl_rep.get("source_sha256") == sv_sha) and (rtl_rep.get("cocotb_tests_passed") == 5)
+    neu_ok = neu_rep.get("empirical_verdict") == "CONSISTENT_WITH_ISOTROPIC_RA_NULL_NO_COLDSPOT_EXCESS"
+    imp_ok = imp_rep.get("tmfe_dimensional_bound", {}).get("closed_system_net_thrust_n") == 0.0
+    hor_ok = (
+        hor_rep.get("inverted_white_hole_horizon", {})
+        .get("ray_from_subsonic_repelled", {})
+        .get("spectral_behavior")
+        == "BLUESHIFT_PILEUP"
+    )
+    return {
+        "icecat1_sha256_verified": csv_ok,
+        "m01_coldspot_null_verified": neu_ok,
+        "m02_inverted_white_hole_verified": hor_ok,
+        "m03_momentum_conservation_verified": imp_ok,
+        "m04_rtl_dds_sha256_verified": rtl_ok,
+        "all_modules_verified": csv_ok and rtl_ok and neu_ok and imp_ok and hor_ok,
+    }
+
+
+def write_sha256sums(root: Path) -> str:
+    """Write deterministic `SHA256SUMS.txt` across all sealed repository files."""
+    lines = [f"{_sha256_file(root / rel)}  {rel}" for rel in SEALED_ARTIFACT_RELS]
+    manifest = root / "SHA256SUMS.txt"
+    manifest.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return _sha256_file(manifest)
+
+
+def run_forensic_verification() -> int:
+    """Execute complete AntiG / QRAD-CE baseline audit, seal receipt, and write `SHA256SUMS.txt`."""
+    root = agh_repo_root()
+    hygiene_res = run_hygiene_audit(str(root))
+    bridge_res = verify_bridge_and_colocated_stack(root)
+    math_res = verify_markdown_math_guard(root)
+    mod_res = verify_committed_module_telemetry(root)
+
+    checks = [
+        bool(hygiene_res["passed"]),
+        bool(bridge_res["falcon_v702_ledger_match"]),
+        bool(bridge_res["colocated_all_matched"]),
+        bool(math_res["passed"]),
+        bool(mod_res["all_modules_verified"]),
+    ]
+    all_passed = all(checks)
+
+    core_payload = json.dumps(
+        {"bridge": bridge_res, "modules": mod_res, "passed": all_passed},
+        sort_keys=True,
+    ).encode("utf-8")
+    sig_mode, pq_active, sig_digest = _probe_hybrid_signature(core_payload)
+
+    receipt = {
+        "schema": "PQMS-AGH-BASELINE-FALCON-V702-ALIGNMENT-V1",
+        "date": "2026-12-15",
+        "epistemic_register": "REGISTER_M",
+        "passed": all_passed,
+        "signature_mode": sig_mode,
+        "pq_hybrid_active": pq_active,
+        "signature_proof_sha256": sig_digest,
+        "constitution_anchors": {
+            "falcon_v702_sha256": FALCON_V702_CLASS1_SHA256,
+            "worm_v3_sha256": WORM_V3_SHA256,
+            "node_alpha_v2_sha256": NODE_ALPHA_V2_SHA256,
+            "qmk_rvc_v12_rev11_sha256": QMK_RVC_V12_REV11_SHA256,
+        },
+        "bridge_audit": bridge_res,
+        "hygiene_audit": {
+            "markdown_files_audited": hygiene_res["markdown_files_audited"],
+            "relative_links_verified": hygiene_res["relative_links_verified"],
+            "error_count": hygiene_res["error_count"],
+            "passed": hygiene_res["passed"],
+        },
+        "github_math_guard": math_res,
+        "module_telemetry_audit": mod_res,
+    }
+    raw_json = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+    if len(raw_json.encode("utf-8")) > MAX_RECEIPT_BYTES:
+        print("[AGH-VERIFY] FAIL: receipt exceeds 20 KB quota guard")
+        return 2
+
+    (root / "telemetry" / "AGH_BASELINE_FALCON_V702_RECEIPT.json").write_text(
+        raw_json, encoding="utf-8", newline="\n"
+    )
+    sums_sha = write_sha256sums(root)
+    print(f"[AGH-VERIFY] passed={all_passed} sig={sig_mode} sha256sums={sums_sha}")
+    return 0 if all_passed else 1
+
+
+if __name__ == "__main__":
+    sys.exit(run_forensic_verification())

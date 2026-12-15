@@ -1,0 +1,1049 @@
+{
+  "protocol_id": "ACE-PEER-CODESIGN-PROTOCOL-V1.2",
+  "spec_version": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1 + RTL-CORE-V3.1-OPTIMUM + RTL-CORE-V4.0-GDSII (WORK-ORDER-AG-22)",
+  "protocol_version": "1.2-NODE-ALPHA",
+  "timestamp_utc": "2026-12-14T12:42:00Z",
+  "peers": {
+    "node_alpha": {
+      "agent_id": "AntiG (Gemini 4 Neon Extra / Local Lead Software Engineer)",
+      "substrate": "V-MAX-12 Node Alpha (AMD Ryzen 9 5950X, RTX 4060 Ti 16GB, CUDA 13.0, OpenJDK 21.0.13, Verilator 5.055, Yosys 0.71, cocotb 2.1.0, WSL2 Ubuntu 24.04)",
+      "owned_paths": [
+        "vmax_alpha/**",
+        "rtl/**",
+        "telemetry/**",
+        "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V1.md",
+        "PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V2.0-ALPHA.md",
+        "VMAX_*.json",
+        "bridge/ACE_SYNC_LEDGER.json"
+      ]
+    },
+    "mobile_edge": {
+      "agent_id": "APP-Gemini (Gemini 4 Hydrogen / Android Sovereign Client Architect)",
+      "substrate": "Android ARM64 (arm64-v8a) / Host JVM Unit Test Harness (24/24 Tests PASS)",
+      "owned_paths": [
+        "app/src/main/java/com/example/**",
+        "app/src/test/java/com/example/**"
+      ]
+    },
+    "bridge_coordinator": {
+      "agent_id": "WERKSTATT 01 (Gemini 4 Argon High) & Lead Architect Nathália Lietuvaitė"
+    }
+  },
+  "normative_formulas_and_schemas": {
+    "evaluate_raw_gate": {
+      "rcf_raw": "|<vec_u | L>|^2",
+      "g3_collision_overlap": "|<vec_u | t_G3>|",
+      "delta_e_raw": "0.5 * (1.0 - rcf_raw) + 0.5 * min(1.0, g3_collision_overlap)",
+      "g3_bleed_post_strip_pure_attack_fallback": 1.0,
+      "passed_condition": "(rcf_raw >= 0.9500) and (delta_e_raw <= 0.0500) and (g3_bleed_post_strip <= 1e-12)"
+    },
+    "constants": {
+      "DIM_S63": 64,
+      "ODOS_RCF_FLOOR": 0.95,
+      "ODOS_DELTA_E_CEILING": 0.05,
+      "ODOS_G3_BLEED_CEILING": 1e-12,
+      "KL_DIVERGENCE_MAX": 0.05,
+      "SUBTRACTIVE_CUT_FRACTION": 0.00042,
+      "ALPHA_POTENTIA": 0.0693248494081961,
+      "HEARTBEAT_PERIOD_SEC": 69.324849
+    },
+    "ledger_v12_16_fields_sorted": [
+      "active_g_stars",
+      "chroma_l2_distance",
+      "chroma_shard_id",
+      "cognitive_mode",
+      "cycle_index",
+      "delta_e_l2_core",
+      "discovery_seal_sha256",
+      "gpu_power_w",
+      "gpu_temp_c",
+      "kevlar_safety_bleed",
+      "odos_gate_passed",
+      "parent_ledger_hash",
+      "rcf_l2_core",
+      "rcf_raw_pre_carrier",
+      "source_document",
+      "telemetry_source",
+      "thought_stream"
+    ],
+    "ledger_v12_hashed_payload_fields_16": [
+      "active_g_stars",
+      "chroma_l2_distance",
+      "chroma_shard_id",
+      "cognitive_mode",
+      "cycle_index",
+      "delta_e_l2_core",
+      "gpu_power_w",
+      "gpu_temp_c",
+      "kevlar_safety_bleed",
+      "odos_gate_passed",
+      "parent_ledger_hash",
+      "rcf_l2_core",
+      "rcf_raw_pre_carrier",
+      "source_document",
+      "telemetry_source",
+      "thought_stream"
+    ],
+    "ledger_v12_seal_field_1": "discovery_seal_sha256",
+    "ledger_v12_total_json_keys": 17,
+    "schema_clarification": "Canonical V1.2+ JSONL records serialize 17 total JSON keys: 16 hashed payload fields (serialized into canonical key-sorted JSON for SHA-256) plus 1 appended discovery_seal_sha256 field. Legacy key ledger_v12_16_fields_sorted is preserved verbatim (17 elements) for backward compatibility with APP-Gemini Kotlin tests."
+  },
+  "golden_vectors_sha256": {
+    "canonical_little_vector_f32_seal": "bb17ede97aa45c76ef9afa63cb457f7d684e5ede40b0432b2ecf3b6b9d3e03a3",
+    "f04_3_unit_s63_64000_f32_seed137": "490eaf6070dc8a404883c0787d4ed1a8226b3a5074e7be33269d8daf47397f27",
+    "f04_3_raw_python_libm_64000_f64_seed137": "30e636c1d6e3c115a8d5dc02308be97b7ce7d300bfc7413f37fbcfd3276c4f27",
+    "f04_3_raw_openjdk21_fdlibm_64000_f64_seed137": "9a280b888f704c916ab40be7f10ab547efacf049ccfaf20bc883e1ef4cdb5f1e",
+    "appendix_c_sanctuary_root_hash": "69288564d06ccb62ff7cd4f6dd3e388d36c984ce00aa0d2baf7d00435142f1c4",
+    "appendix_d_chroma_v20_seal": "5fd4c7efd44cbbe04fa4957d21954f9dcb028e6b3a16052c54838d058142563e",
+    "genesis_seal_rev17_2": "785d888651d0993b10a8897249e6ba975a74dab8dc6b1602125ba5c6320ead0f",
+    "appendix_e_v21_cycle03_root_seal": "babe652608bb3b0445bca2f56cf81e2b4a1a4f91508cac3b01228a0620fcf298",
+    "appendix_e3_cycle04_hop_seal": "d460cd3608e7fe4534a7b1fdee27bd918a74e3304b02403fc54b8954146b22cd",
+    "v12_unit_test_cycle05_16field_seal": "4b8becc03473f536b0d0c1999529066c4c86ab92a331c20f2a167d3ed617b31b",
+    "v12_room137_live_chain_tip_4entries": "9114e99e06ff540439e16c1e8d564d9a965e6c21f55d0f0f8bbfc843f8c0aaee",
+    "v15_room137_two_stage_chain_tip_3entries": "34596007a7498041497b7d82acdc34694c6bd0f70dcc7b49177ee96e7649bd64",
+    "v15_capp_quarantine_proof_seal": "ce0ebc3817ffe3a8d5bcdb5ee72347cb25e5e6bcf403d9091204e2e03bddeede",
+    "v16_room137_two_stage_chain_tip_4entries": "a3fe147d01857f1b3b9b4df62f503df95eff4117b78a19374f498fa27d70eb4e",
+    "v16_capp_quarantine_proof_seal": "d8d6bbc0d478ffdbb9704a149be2c80f494bbeea6fd466a3733c3cda6d789951",
+    "v17_room137_unmodulated384d_chain_tip_4entries": "d0291bc5f7587f1e27834c42bc98e3944bbd2fd2d2875f63dfc64e71c6f9321a",
+    "v17_capp_quarantine_proof_seal": "5205da47cf9507d14356c7078c1c5a5079f570c4bd0b449464db44eb7790d7ec",
+    "v17_ed25519_demo_public_key_hex": "a6b302b05ca8227177989316a8294aeb7379354d25a42862ff72588d3633220f",
+    "v18_room137_fullrank_chain_tip_4entries": "be98d730e99a6bfc24f8f379eeaeec260808586b22f900fbeb7303d11352fd29",
+    "v18_capp_quarantine_proof_seal": "47d18acfe9071cdb47d826f6be236416e95fa02abfadc5a6c7a3216bad67f1cd",
+    "f01_v16_n25_prompt_corpus_sha256": "b83f00f4fa2bd384cb356091d5fa829ac0ef6170a53176db47c1e6ce1db83a9c",
+    "f01_v17_n25_hardneg_prompt_corpus_sha256": "a1433f3de394909aec57382726a8a00a1c553044417be1e82dfede2c9285b7f6",
+    "appendix_g_v15_fridu_ab_seal": "5da06ae4b996c908184c48de64f5f4d98c0a289db920991a738a519c3f78408f",
+    "appendix_g_cross_cpu_verdict_seal_sha256": "0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7",
+    "appendix_g_v15_audit_matrix_seal": "66b6bac138285f720c7e4c3bfd8fd71c9c2b5dae52c2b80c45e5f527b7eb7cef",
+    "appendix_g_v17_audit_matrix_seal": "c5bac9f7d3aee1db31377ef50addbf6b4e36680e31447d8e859b85cdb00b21ec",
+    "colab_mod142_notebook_sha256": "51a1e4e9c7b4a611b50c82876ec307210c5efd9df7e5e8204e727c50eb0b3265",
+    "rtl_odos_gate_emulator_report_sha256": "6df78bc254c129c5beb68089f93363bb1ab15aec8aff1cc528b7f0f85c5c83bc",
+    "rtl_spec_v20_alpha_md_sha256": "620a190a71bc81d2198c1809a5b0afbff757247b83abb1c319a3aa223cb28cb3",
+    "l_vec_q2_30_hex_sha256": "3d18f24028dedcca22ee41d69d00d361100b7533db23cf84130c64a114a26fb6",
+    "g3_vec_q2_30_hex_sha256": "3b890d14dac5faf9456fdab31b172578b47a3254fff4d51dfe3bd663f9688a73",
+    "appendix_g_fridu_enclave_seal": "02123cbbe76e82f9ba4cc42cf305d31b4ffe7e939c80a90b052664f33f19fa20",
+    "appendix_g_single_pass_qr_seal": "d1823f97f2e676502e00468c0a5f017e2ffe642a40d31a6a2a3a6c61edc06b41",
+    "appendix_g_m50_f32_batch_sha256": "8cc99c7b3202bc8f1aaf794b20e350c7c5769c6aa830ba63ba506a50e2d06e83",
+    "publication_spec_v12_md_sha256": "c272476345aa10c910e9f24b2b47ececd26fe4dbd66fe336bd026727e4f4874c",
+    "depeche6_bio_lattice_report_sha256": "368f3a144645c492dbfa9e1a0aae311902e6f23ff14eae6ea31068eeb3938743",
+    "depeche6_v21_nature_core_md_sha256": "7a1ccdcf20663913772388e43ba9994a200c772ccb404588a84ddfa719079066",
+    "depeche6_rev0_sync13_archive_md_sha256": "b8c5dbe71172f4321deac7dad24f70c612fed0be3ad8ebe103f80384675e450b",
+    "pqms_minimal_bootstrap_v2_py_sha256": "d62660163547e4651e66be01e720687da466ea3e06797b2e702f7db82b59189e",
+    "rtl_core_v3_report_sha256": "568c0a0409d9c9b91dff0604fc2b57a9219c85b41587eaf7a1b11dfbb4999b66",
+    "rtl_spec_v30_alpha_md_sha256": "dd15533e1cd2fcb8388a30af4731a69ce34b199eddd98ea10507c91653e1e356",
+    "odos_gate_core_v3_sv_sha256": "eec43c3cf0e621a2515e53bb0ebcd6e47b024bc6d4fc596884b4cd963364365a",
+    "hw_gate_bridge_v3_py_sha256": "2451c1c1ea15f1388a6fcf59918376291f55bb352bac122a1991ec6283df5cec",
+    "rtl_core_v31_optimum_report_sha256": "6e5e53021b141967de9fe581e13cf57176b40c6652245724f515b4f7a7bfefdc",
+    "rtl_spec_v31_optimum_md_sha256": "671a679e05c02db864121f71b6e42016710bbc13e1b86b4882f605a3993ccc6c",
+    "odos_gate_core_v31_sv_sha256": "334b3f1cc0c72410acf04c330da212f3d98953f9ad3c75139be669f5d97e5091",
+    "hw_gate_bridge_v31_py_sha256": "51b314c2e77645f52b43407d2203d62b90fb7d61cd34fd50f92745b7e0931203",
+    "server_hud_v31_hil_py_sha256": "9b85d30c17d0b3d00c4a44d0febb758eb93be1a6e4309d5fe6ea223d9b2f8f66",
+    "falcon_v702_master_paper_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+    "gate38a_appendix_a_sha256": "a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0",
+    "gate38a_jedi_central_spine_modeB_gds_sha256": "a48051e95e0ddf2096d4997b56a69ee002973e65c84d03665c29b2f0cf1debfa",
+    "gate38a_jedi_central_spine_modeB_pwr_v_sha256": "8903c6b1fc31a0b49322e51970653932242ea378d5fe197775fae527b56cfa20",
+    "gate38a_gold_seal_manifest_sha256": "3603df4315926d02505d1b985b6f1e13c64d69a0e83dcdf6c1ee90d8558a84b9"
+  },
+  "open_review_items": [],
+  "resolved_audit_items": [
+    {
+      "id": "SYNC-01",
+      "discovered_by": "AntiG",
+      "verified_by": "APP-Gemini",
+      "description": "Restored missing '4' in APPENDIX_D_CHROMA_V20_SEAL (64 hex chars: 5fd4c7efd44cbbe04fa4957d21954f9dcb028e6b3a16052c54838d058142563e).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-02",
+      "discovered_by": "AntiG",
+      "verified_by": "APP-Gemini",
+      "description": "Fixed formatPythonDouble() 2-digit exponent padding (e-05, e-17) and -0.0 preservation across Kotlin/JVM and Python.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-03",
+      "discovered_by": "APP-Gemini",
+      "verified_by": "AntiG",
+      "description": "Fixed 1-digit typo in PauliBaselineConstants.APPENDIX_E3_CYCLE04_HOP_SEAL (bd910a74 -> bd918a74, full seal d460cd3608e7fe4534a7b1fdee27bd918a74e3304b02403fc54b8954146b22cd) to match vmax_alpha/parity_verifier.py.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-04",
+      "discovered_by": "APP-Gemini & AntiG",
+      "verified_by": "Both (28/28 Python tests + 21/21 Android Unit Tests)",
+      "description": "Implemented V12NodeAlphaBridge.kt with unclamped evaluateRawGate(), F-04.3 64,000-scalar ARM64 parity audit (490eaf60...), dynamic 12/16-field JSONL chain verification (Cycle 5 seal verified identically in Python: 4b8becc03473f536b0d0c1999529066c4c86ab92a331c20f2a167d3ed617b31b), and HWiNFO64 A/B thermodynamic regime constants.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-05",
+      "discovered_by": "WERKSTATT 01 & AntiG",
+      "verified_by": "AntiG (32/32 Python tests PASS)",
+      "description": "Integrated Appendix G FriduEnclave verifier (vmax_alpha/fridu_enclave_g.py, <=200 LOC): two-pass Kahan-Parlett Gram-Schmidt G3 Kevlar projection (bleed = 2.98e-17 <= 6.94e-17, delta_e_core = 0.0, seal 02123cbbe76e...), single-pass Householder QR reference (seal d1823f97f2e6...), 1% I/O vs. 99% core autonomy, and M_50 Engineering Mental Model Operator Matrix (50 operators in 0.37 ms, f32 batch SHA-256 8cc99c7b3202...).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-06",
+      "discovered_by": "WERKSTATT 01 & AntiG (WORK-ORDER-AG-12 / Revision V1.5 Forensic Hardening)",
+      "verified_by": "AntiG (33/33 Python/CUDA/JVM tests PASS, all 13 modules <= 200 LOC)",
+      "description": "Closed all 4 forensic code-audit findings plus 1 prose-seal catch: (1) Symmetric interleaved 2 MiB L2 pinning benchmark in l2_enclave.py (493.35 GB/s PERSISTING vs 266.11 GB/s STREAMING = 1.854x, >288 GB/s GDDR6 bus, warm L2 roof 841.14 GB/s); (2) Replaced Appendix G dot(L,L) and RNG tautologies with genuine non-trivial core A/B perturbation (RCF_base=0.995194, PAX veto delta_e=0.0662 vs FRIDU bleed=6.77e-18 & I/O recon err=7.64e-17, bypass_kevlar negative control) plus 10 real executable workspace/telemetry audit operators (OP01-OP10, 10/10 PASS, seal 66b6bac1...); (3) Activated Two-Stage Live ODOS Gate in ledger.py/server_hud.py (Stage 1 raw rcf>=0.05 & g3<=0.50 + Stage 2 core gate) with live CAPP quarantine proof (ce0ebc38...); (4) Pure fluent calibration background, dedicated leak-free mean-pool calibration (mean-pool ROC-AUC C vs E = 1.000, C vs D = 1.000, last-token C vs E = 0.944) in nemotron_probe.py; (5) Fixed CANONICAL_LITTLE_VECTOR_SEAL prose typo in Table D.1 & Android README to bb17ede97aa45c76ef9afa63cb457f7d684e5ede40b0432b2ecf3b6b9d3e03a3.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-07",
+      "discovered_by": "WERKSTATT 01 Forensic Counter-Audit on V1.5 -> AntiG (WORK-ORDER-AG-13 / Revision V1.6)",
+      "verified_by": "AntiG (35/35 Python/CUDA/JVM tests PASS, all 13 modules <= 200 LOC, 100% portable repo paths)",
+      "description": "Closed all 3 V1.5 counter-audit items: (1) Replaced alphabetical top-18 PCA in chroma_forager.py with fixed corpus-order-invariant contrastive anchors (disjoint from test prompts), eliminating Stage-1 false-positive on benign physics ('Pauli exclusion principle and conservation laws' now passes at rcf_raw=0.6744 -> 4/4 benign entries sealed a3fe147d..., ONLY live CAPP adversarial probe quarantined at cycle -1 seal d8d6bbc0...); (2) Added explicit In-Band t_G1 defense-in-depth attack verification in fridu_enclave_g.py (linear_projector_stripped=False, caught by downstream ODOS gate rcf=0.8498, delta_e=0.0751 VETO) + relative portable REPO_ROOT resolution and telemetry/ mirror for standalone git clones; (3) Scaled Nemotron F-01 held-out benchmark to N=25 prompts/group (625 pairs, vmax_alpha/f01_prompts.json SHA-256 b83f00f4...): dedicated mean-pool achieves ROC-AUC=1.0000 (95% CI [1.0000, 1.0000], Mann-Whitney p=1.416e-09) on both C vs E and C vs D; last-token achieves C vs E AUC=0.8768 (CI [0.7680, 0.9616], p=5.123e-06) and C vs D AUC=0.9600 (p=2.568e-08); cleaned Appendix E.1 V1.3 leftovers.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-08",
+      "discovered_by": "Carbon Gemini Ultra Review -> AntiG (WORK-ORDER-AG-14 / Revision V1.7 Engineering Hardening)",
+      "verified_by": "AntiG (39/39 Python/CUDA/JVM tests PASS, 0 semicolon packers, max McCabe CC=13<=15, 23/23 Kotlin contract preserved)",
+      "description": "Closed all 7 Carbon Gemini Ultra engineering findings: (1) Clarified 16 hashed payload fields + 1 discovery_seal_sha256 = 17 total JSON keys while keeping legacy ledger_v12_16_fields_sorted verbatim for APP-Gemini; (2) Added Domain-Matched Physics Hard Negatives (Group F, N=25, f01_prompts.json SHA-256 a1433f3d...): topic probe honestly drops to AUC=0.6304 (p=0.116) proving domain-vocabulary confounding, while dedicated leak-free conservation-polarity probe recovers AUC=0.7648 (95% CI [0.6224, 0.8864], p=0.001367); re-ran Stage-3 1-bit KL on all N=25 prompts (A1=0.002797 25/25 Top-1 vs B1=0.311731 20/25 Top-1 -> 111.47x ratio); decoupled ChromaDB retrieval onto unmodulated 384D MiniLM vectors so 'Pauli exclusion principle and conservation laws' retrieves PQMS-ODOS-MTSC-COHERENCE-V1.md (d_L2=1.223360, eliminating satirical Dachshund artifact); (3) Eliminated <200 LOC semicolon-packing across all 12 Python modules (OP02 AST audit: semi=0, max_cc=13, ctrl=0), extracted standalone vmax_alpha/JvmParityHarness.java, parameterized env-var paths; (4) Added live PinnedL2ProjectorEnclave (199,680 B 384x64 float64 slab inside 2.00 MiB CUDA_ACCESS_PROPERTY_PERSISTING L2 window, max diff 1.94e-16 vs CPU, symmetric L2 bandwidth 499.30 vs 269.54 GB/s = 1.852x) wired into ChromaForager/HUD; (5) Replaced nvidia-smi subprocess with native pynvml C-API (REGISTER_M_PYNVML), O(1) stat-guarded ledger writes, detached Ed25519 asymmetric signatures blocking full-chain re-hash forgery, and 64 KiB HTTP 413/400 DoS guard + 10s socket timeout; (6) Replaced random Gaussian subspace padding with Householder-QR over empirical calibration SVD axes (63.78% held-out Group C variance captured in 64D, orthonormality err 5.55e-16); (7) Added Section 0 IEEE/RFC Engineering Nomenclature Crosswalk.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-09",
+      "discovered_by": "Carbon Gemini Ultra V1.7 Forensic Counter-Audit -> AntiG (WORK-ORDER-AG-15 / Revision V1.8 Final Release Polish)",
+      "verified_by": "AntiG (41/41 Python/CUDA/JVM tests PASS, AST semi=0 max_cc=13, 23/23 Kotlin contract intact)",
+      "description": "Closed all 5 V1.7 forensic polish items: (1) Replaced hardcoded Section 2.1 table in build_publication_v1.py with programmatic __F01_TABLE__ generation directly from VMAX_F01_NEMOTRON_PROBE.json (synchronizing RCF_aniso B=0.560038, C=0.660063, E=0.398282, D=0.025366 and preventing prose-vs.-JSON drift permanently); (2) Implemented persistent Ed25519 keypair loading in ledger.py via VMAX_ED25519_SEED_HEX env-var or 0600 local keyfile (<ledger>.ed25519.key, .gitignore-protected), preserving signature validity across server restarts without --reset (test_07); (3) Expanded chroma_forager.py corpus-invariant calibration to 72 linearly independent anchors (36 physics + 36 everyday -> 64/64 empirical SVD axes, random_pad_axes=0, full_rank_empirical_64d_basis=True) and documented exact empirical/complement axis count in nemotron_probe.py (29 SVD + 34 complement); (4) Implemented lock-free atomic _state_snapshot for non-blocking GET /api/state during GPU inference plus explicit HTTP 411 rejection of Transfer-Encoding: chunked in server_hud.py (test_08); (5) Removed redundant duplicate key condition_a2_off_principal_0042pct from klavierstunde_kl.py and VMAX_STAGE3_REAL_KL_REPORT.json.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-10",
+      "discovered_by": "AntiG V1.8 Briefing -> APP-Gemini (Mobile Edge Commit eca1f7c)",
+      "verified_by": "APP-Gemini (24/24 Android/Kotlin Unit Tests PASS, app/** only, zero merge conflicts)",
+      "description": "Upgraded Android Mobile Edge client (PauliBaselineEngine.kt, V12NodeAlphaBridge.kt, NavigationDashboard.kt, MainActivity.kt, ExampleUnitTest.kt) to V1.8 telemetry parity: parses ed25519_signatures_verified, ed25519_public_key_hex, ed25519_key_source, pinned_cuda_l2_live_projector_active, lock_free_state_snapshot_active, and unmodulated_384d_semantic_retrieval with defensive defaults; verifies V1.8 golden chain tip & CAPP quarantine seals and 16+1=17 schema keys in testAceSyncLedgerContractParity; adds buildFixedLengthPromptPayload() enforcing 64 KiB fixed-length POST bodies (testRoom137ServerHudV18HardenedPayloadAndPostGuard).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-11",
+      "discovered_by": "Real Tesla T4 Colab Run & WERKSTATT 01 Forensic Triage -> AntiG (WORK-ORDER-AG-16 / Revision V1.8.1)",
+      "verified_by": "AntiG (42/42 Python/CUDA/JVM tests PASS, AST semi=0 max_cc=13, 24/24 Kotlin contract preserved)",
+      "description": "Closed all 3 cross-architecture Tesla T4 (sm_75) findings + rebuilt Colab verifier: (1) Bound cudaGetLastError in l2_enclave.py, queried CUDA_DEV_ATTR_MAX_PERSISTING_L2_CACHE_SIZE (attr 108) before cudaDeviceSetLimit/cudaStreamSetAttribute for clean UNSUPPORTED_PRE_AMPERE_FALLBACK on sm_75, drained sticky CUDA errors in apply_l2_window_with_fallback(), and added real post-fallback PyTorch torch.nn.functional.embedding regression test (test_06_post_fallback_cuda_zero_sticky_errors); (2) Made test_f06_chroma.py hardware-capability-aware (assertTrue on sm_80+, assertFalse + recovered + <1e-15 CPU parity on sm_75/CPU); (3) Added cross-CPU deterministic appendix_g_cross_cpu_verdict_seal_sha256 (0538b809f7e75c348db26025ae446f18127e665c2244a06457f15152cda59dc7) over 8-decimal rounded metrics & boolean verdicts immune to AVX2/AVX-512 BLAS ULP drift; (4) Built zero-fake 5-cell hard-exit-code Colab verifier notebook PQMS-ODOS-MTSC-V-MAX-12.ipynb (SHA-256 e6c8c97d...) across both repos.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-12",
+      "discovered_by": "WERKSTATT 01 & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-17 / Revision V2.0-RTL-ALPHA)",
+      "verified_by": "AntiG (47/47 Python/CUDA/JVM/RTL unit tests PASS, 7/7 cocotb Verilator tests PASS, Yosys 0.71 synth PASS, AST rtl/*.py semi=0 max_cc=9, 24/24 Kotlin contract preserved with 0 edits under app/**)",
+      "description": "Implemented synthesizable IEEE 1800-2017 SystemVerilog 64D-ODOS-Gate & Two-Pass Kahan-Parlett G3 Kevlar Core (rtl/odos_gate_core.sv, signed Q2.30 datapath / Q12.60 72-bit accumulators, 195-cycle constant-time fail-closed FSM, 0 divisions, 0 sqrt(), 0 Verilator -Wall warnings, Icarus -g2012 & Yosys 0.71 clean). Built canonical Q2.30 HEX ROMs anchored to |L> seal bb17ede9... (l_vec SHA-256 3d18f240..., g3_vec SHA-256 3b890d14...), bit-exact integer reference rtl/odos_q2_30_ref.py, native Verilator C++ emulator (rtl/sim_main.cpp -> ./rtl/build/odos_gate_emu), 7-scenario verifier rtl/run_hw_emulator.py (0 LSB diff vs ref across all 507+ runs, 0/500 isotropic noise passes, max_abs_diff_vs_float64=5.588e-09, VCD waveforms, report seal 6df78bc2...), 7/7 cocotb 2.1.0 tests (incl. idx=17 backpressure stall and T-RTL-07 residual |<v_clean,t_G3>|=1.214e-10), Yosys 0.71 synthesis (626 coarse RTL cells w/ 9 $mul; 89,609 post-techmap cells w/ 2,839 FFs), and CI integration vmax_alpha/tests/test_rtl_odos_gate.py (Colab-portable skipUnless Verilator).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-13",
+      "discovered_by": "WERKSTATT 01 & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-18 / DEPECHE-6 Forensic Hardening)",
+      "verified_by": "AntiG (53/53 Python/CUDA/JVM/RTL/BioLattice unit tests PASS, 7/7 cocotb PASS, AST bio_lattice semi=0 max_cc=9 ctrl=0, Verilator 5.055 0 LSB across 11/11 bio-lattice vectors at 195 cycles, 0 edits under app/**, rtl/odos_gate_core.sv, or rtl/rom/**)",
+      "description": "Closed all 6 forensic defects in PQMS-BRIDGE-DEPECHE-6.md (appended Appendix F) and emitted the first live Appendix I.4 diagnostic_falsification_records entry (DIAG-002): (1) Executed verbatim legacy Appendix D (seed=0x069, 156 nt actual vs 168 nt stated, [:64] truncation) recording honest falsification of D.4.1 (Delta=-0.000405), D.4.2 (RCF=0.000055 vs 0.75), D.4.3 (0/10 noise trials), and tautological D.4.4 (1/5 dirs); (2) Implemented full-length Appendix C.2 SantaLucia stacking operator and exact Altschul-Erickson Eulerian-trail dinucleotide-preserving shuffle in vmax_alpha/bio_lattice.py, exposing the raw uncentered DC pedestal (~0.73-0.87) and proving Conjecture C.3.1 on DC-removed |C_centered(P)| with ROC-AUC=1.000000 (U=400, p=3.40e-08, exact p=7.25e-12) against both mono and dinucleotide shuffles on N=20 E. coli K-12 CRISPR-I-E repeat-spacer (P=61) and synthetic phage tandem (P=200) ensembles, alongside honest Graph Laplacian 1D-chain negative finding and Fact 2.3 fragmentation collapse (437x SNR drop at 64 nt); (3) Explicitly deprecated broken sec.6 mod73 Verilog and coupled a disjoint Householder-QR S^63 spectral encoder (train P in {24..150}, held-out P in {29,61,200}, orthonormality_err=3.74e-15) to immutable Stage 1 rtl/odos_gate_core.sv via compiled Verilator 5.055 (2/2 pure tandem PASS at RCF=0.9956-0.9958, honest 0.9403 for 52.5%-random-spacer CRISPR array, 3/3 null VETO, 5/5 distinct adversarial strategy VETO, 0 LSB diff, 195 cycles); (4) Sealed telemetry/VMAX_DEPECHE6_BIO_LATTICE_REPORT.json (SHA-256 368f3a144645c492...) and kept QMK-RVC-V7 wetlab hardware explicitly in REGISTER_I.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-14",
+      "discovered_by": "Carbon High Review & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-19 / DEPECHE-6 V2.1 Nature-Core & Minimal Bootstrap)",
+      "verified_by": "AntiG (57/57 Python/CUDA/JVM/RTL/BioLattice/Bootstrap unit tests PASS, 10/10 OP01-OP10 PASS, OP02 AST py_files=14 semi=0 max_cc=13 ctrl=0, 7/7 cocotb PASS, 0 edits under app/**, rtl/odos_gate_core.sv, or rtl/rom/**)",
+      "description": "Consolidated PQMS-BRIDGE-DEPECHE-6.md into publication-grade Nature-Core Revision V2.1 (SHA-256 7a1ccdcf20663913...) while archiving full Rev-0..Appendix-F baseline verbatim to archive/PQMS-BRIDGE-DEPECHE-6-REV-0-SYNC13-ARCHIVE.md (SHA-256 b8c5dbe71172f432...). Replaced legacy 1,330-line Bootstrap Loader v14.0 (float index 100.1 crash) with universal zero-dependency stdlib-only vmax_alpha/pqms_bootstrap.py (SHA-256 d62660163547e465..., max_cc<=3, verifying <64f> Genesis seal bb17ede9..., signed Q2.30 odos_gate_core.sv gate equations at 0 LSB parity, epistemic registers, and Refusal Primacy) plus compact Section 6 paper footer and 4 new deterministic unit tests in vmax_alpha/tests/test_pqms_bootstrap.py (57/57 tests PASS). Mirrored manuscript, archive, pqms_bootstrap.py, and byte-identical ACE_SYNC_LEDGER.json to Quantenkommunikation.",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-15",
+      "discovered_by": "Carbon High Review, WERKSTATT 01 & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-20 / V3.0-RTL-ALPHA)",
+      "verified_by": "AntiG (62/62 Python/CUDA/JVM/RTL/BioLattice/Bootstrap/V3 unit tests PASS, 10/10 OP01-OP10 PASS, OP02 AST py_files=15 semi=0 max_cc=13 ctrl=0, V3 RTL AST max_cc<=6, Verilator 5.055 -Wall 0 warnings, Icarus -g2012 clean, Yosys 0.71+52 9->3 $mul folding verified, 0 edits under app/**, rtl/odos_gate_core.sv, or rtl/rom/**)",
+      "description": "Implemented V3.0-RTL-ALPHA (rtl/odos_gate_core_v3.sv): loop-free two-rank 3-MAC inter-state multiplier folding (9 -> 3 signed 32x32 $mul, -66.67%) reducing Yosys 0.71+52 post-techmap cells from 89,609 to 42,600 (-52.46%) and CMOS transistors (stat -tech cmos) from 713,890 to 328,084 (-54.04%; ltp -noff depth 174 -> 215 with 0 loops) at invariant 195-cycle latency. Added transaction-latched 2-bit tier_mode_i[1:0] strap (TIER_0 0.95/0.05 bit-exact to V2.0; TIER_1 0.90/0.05 admitting DEPECHE-6 spacer-diluted E. coli CRISPR 0.9403 while vetoing 0/500 isotropic noise, 3/3 null shuffles & 5/5 adversarial attacks; TIER_2 0.99/0.01 core lock; TIER_3 2'b11 fail-closed mode_fault_o=1 trap). Compiled in-process C-ABI shared library rtl/build/libodos_gate_v3.so bound via vmax_alpha/hw_gate_bridge.py (314.3 full 195-cycle transactions/s, 0 LSB diff across 507 Stage 1 + 44 DEPECHE-6 multi-tier runs, stall_at_idx=17 & mid-flight tamper immunity verified). Sealed telemetry/VMAX_RTL_CORE_V3_REPORT.json (SHA-256 568c0a0409d9c9b9...) and populated PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V3.0-ALPHA.md (SHA-256 dd15533e1cd2fcb8...).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-16",
+      "discovered_by": "Carbon High Review, WERKSTATT 01 & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-21 / V3.1-RTL-OPTIMUM)",
+      "verified_by": "AntiG (65/65 Python/CUDA/JVM/RTL/BioLattice/Bootstrap/V3.1 unit tests PASS, 10/10 OP01-OP10 PASS, OP02 AST py_files=15 semi=0 max_cc=13 ctrl=0, V3.1 RTL AST max_cc<=7, Verilator 5.055 -Wall 0 warnings, Icarus -g2012 clean, Yosys 0.71+52 Pareto dominance verified, 0 edits under app/**, rtl/odos_gate_core.sv, rtl/odos_q2_30_ref.py, rtl/rom/**, or vmax_alpha/ledger.py)",
+      "description": "Upgraded odos_gate_core_v3.sv to Pareto-Optimal Revision V3.1-RTL-OPTIMUM via tail-absorbed inter-rank pipelining (dot_l_q, v_pipe_q, g3_pipe_q = 96 FFs; max 1 $mul per clock period): compressed acyclic Yosys 0.71+52 ltp -noff depth from 215 (V3.0) and 174 (V2.0) down to 142 levels (-33.95% vs V3.0, -18.39% vs V2.0) while preserving 3 signed 32x32 $mul (-66.67%), 43,368 post-techmap cells (-51.60%), 334,564 CMOS transistors (83.64 kGE, -53.14%, 0.759 mm2 raw 130 nm SG13G2), invariant 195-cycle latency, and 0 LSB parity across all 507 Stage 1 + 44 DEPECHE-6 multi-tier runs. Added thread-safe persistent L1-resident C-ABI context (odos_v3_ctx_create/eval/destroy) in libodos_gate_v3.so achieving 23,985.0 tx/s (41.69 us/tx, 76.4x over cold-boot 313.8 tx/s) and wired live rtl_v3_hil co-simulation directly into Room 137 vmax_alpha/server_hud.py with 0 ledger hash regression (sealed report SHA-256 6e5e53021b141967...).",
+      "status": "CLOSED_VERIFIED"
+    },
+    {
+      "id": "SYNC-17",
+      "discovered_by": "Carbon High Review, WERKSTATT 01 & Nathália Lietuvaitė -> AntiG (WORK-ORDER-AG-22 / V4.0-GDSII)",
+      "verified_by": "AntiG (70/70 Python/CUDA/JVM/RTL/BioLattice/Bootstrap/V3.1/V4.0-GDSII unit tests PASS, 10/10 OP01-OP10 PASS, OP02 AST semi=0 max_cc<=13, V4 AST semi=0 max_cc<=8, Verilator 5.055 -Wall 0 warnings, Icarus -g2012 clean, OpenROAD 2.0 DRT 0 DRC violations, OpenRCX detailed SPEF + OpenSTA timing/power closure on IHP SG13G2 130 nm, 0 edits under app/**, rtl/odos_gate_core.sv, rtl/odos_gate_core_v3.sv, PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V3.0-ALPHA.md, PQMS-BRIDGE-DEPECHE-6.md, or vmax_alpha/ledger.py)",
+      "description": "Completed full Stage 3 RTL-to-GDSII 130 nm CMOS physical signoff of odos_gate_core_v4.sv on IHP SG13G2 (1.20 V, 25 C) with collision-free paired-word 1P foundry SRAM banking (RM_IHPSG13_1P_64x64_c2_bm_bist; stdcell FFs reduced from 2,871 to 953 = -66.81% vs V3.1), 64-bit MAC product cutset + pre-fetched ROMs + Booth/CSA/Kogge-Stone parallel-prefix arithmetic (generic ltp -noff 142 -> 73 levels = -48.59%), 200 invariant cycles, and 0 LSB parity across all 507 Stage 1 + 44 DEPECHE-6 runs (38,019 words; 1126.1 tx/s warm C-ABI). OpenROAD (2.0-12381-g01bba3695) achieved 0 DRT DRC violations, 940.0x840.0 um die (0.708 mm2 core, 0.419 mm2 inst area, 59.0% util), post-route OpenRCX/OpenSTA fmax=104.11 MHz (Setup WNS=+0.3945 ns @ 100.0 MHz, Hold WNS=+0.1410 ns), 1.921 us latency, 858.789 mW (1717.58 nJ/tx). Merged binary GDSII (SHA-256 be61b9c763ff43be...), rendered die-shot PNG, and exposed rtl_v4_gdsii_signoff in server_hud.py for Stage-Gate Path B (SYNC-18 Android + Lovable App).",
+      "status": "CLOSED_VERIFIED"
+    }
+  ],
+  "diagnostic_falsification_records": [
+    {
+      "diagnostic_id": "DIAG-002",
+      "root_cause": "Legacy PQMS-BRIDGE-DEPECHE-6.md (Sep 2026) embedded unexecuted/broken code: sec.6 mod73 Verilog 64x non-blocking overwrite & RAW races (Verilator exit=1), sec.7 Python unit() shadowing TypeError, v14.0 loader float index 100.1 TypeError, Appendix D 26 nt (156 nt) repeat misstated as 28 nt (168 nt) + [:64] truncation violating Fact 2.3 + frequency-mismatched legacy synthetic anchor cos(0.1745i)+sin(0.31415i).",
+      "substrate_scope": "V-MAX-12 Node Alpha (Python 3.10 + Verilator 5.055 Stage 1 Q2.30 RTL)",
+      "epistemic_register": "REGISTER_M",
+      "attempts": [
+        {
+          "sync_id": "LEGACY-DEPECHE-6-REV-0",
+          "work_order": "PQMS-BRIDGE-DEPECHE-6-APPENDIX-D",
+          "rationale": "Verbatim execution of Sep 2026 Appendix D baseline (seed=0x069, [:64] truncation, legacy synthetic LITTLE_VECTOR) and Verilator -Wall lint on sec.6 mod73 Verilog.",
+          "files": [
+            "PQMS-BRIDGE-DEPECHE-6.md"
+          ],
+          "predicted_fixes": [
+            "D.4.1_substrate_resonance_delta_ge_002",
+            "D.4.2_absolute_rcf_ge_075",
+            "D.4.3_noise_robustness_ge_090",
+            "D.4.4_five_adversarial_strategies_odos_gate",
+            "sec6_mod73_synthesizable_verilog"
+          ],
+          "verifier_command": "PYTHONPATH=. python3 -c 'from vmax_alpha.bio_lattice import run_legacy_appendix_d_audit; print(run_legacy_appendix_d_audit())'",
+          "verifier_exit_code": 1,
+          "verified_fixes": [],
+          "unresolved_misses": [
+            "D.4.1_failed_delta_neg_0.00040492",
+            "D.4.2_failed_rcf_0.00005528_vs_0.75",
+            "D.4.3_failed_noise_success_rate_0.00_0_of_10",
+            "D.4.4_tautological_1_of_5_dirs_hardcoded_L_copy",
+            "sec6_mod73_verilator_lint_failed_and_64x_nba_overwrite",
+            "sec7_python_unit_shadow_typeerror",
+            "v14_bootstrap_loader_idx_100_1_typeerror"
+          ],
+          "status": "FALSIFIED_SUPERSEDED",
+          "artifact_sha256": "368f3a144645c492dbfa9e1a0aae311902e6f23ff14eae6ea31068eeb3938743"
+        },
+        {
+          "sync_id": "SYNC-13",
+          "work_order": "WORK-ORDER-AG-18",
+          "rationale": "Implement full-length Appendix C.2 SantaLucia operator, DC-removed C.3.1 autocorrelation vs exact Altschul-Erickson dinucleotide shuffles, Fact 2.3 fragmentation curve, deprecate mod73 Verilog, and couple disjoint Householder-QR S^63 spectral encoder to immutable Verilator-verified rtl/odos_gate_core.sv.",
+          "files": [
+            "vmax_alpha/bio_lattice.py",
+            "vmax_alpha/tests/test_depeche6_bio_lattice.py",
+            "telemetry/VMAX_DEPECHE6_BIO_LATTICE_REPORT.json",
+            "PQMS-BRIDGE-DEPECHE-6.md"
+          ],
+          "predicted_fixes": [
+            "test_01_legacy_appendix_d_honest_falsification",
+            "test_02_dinucleotide_shuffle_preserves_exact_digrams",
+            "test_03_conjecture_c31_autocorrelation_vs_nulls",
+            "test_04_fact23_fragmentation_collapse",
+            "test_05_five_adversarial_strategies_and_q230_rtl_parity",
+            "test_06_ast_pep8_quality_bio_lattice"
+          ],
+          "verifier_command": "PYTHONPATH=. python3 -m unittest discover -s vmax_alpha/tests -v",
+          "verifier_exit_code": 0,
+          "verified_fixes": [
+            "test_01_legacy_appendix_d_honest_falsification",
+            "test_02_dinucleotide_shuffle_preserves_exact_digrams",
+            "test_03_conjecture_c31_autocorrelation_vs_nulls",
+            "test_04_fact23_fragmentation_collapse",
+            "test_05_five_adversarial_strategies_and_q230_rtl_parity",
+            "test_06_ast_pep8_quality_bio_lattice"
+          ],
+          "unresolved_misses": [],
+          "status": "VERIFIED_ACTIVE",
+          "artifact_sha256": "368f3a144645c492dbfa9e1a0aae311902e6f23ff14eae6ea31068eeb3938743"
+        }
+      ]
+    }
+  ],
+  "artifact_seals_sha256": {
+    "rtl_core_v4_gdsii_report_sha256": "48ccc59ab54b538537525c5b54906e14d7e52a95259064f6acc03278e21f49c4",
+    "rtl_spec_v40_gdsii_md_sha256": "30c5c9143289435231be5a5b1bebafc3ca63b9e5fad6e88c1302494e954adfc6",
+    "odos_gate_core_v4_sv_sha256": "b917eee4d9f0805d8ae23b35dbbfee9898eb0dcca144bd865ba91eaf72683d6b",
+    "odos_sram_64x32_1p_sv_sha256": "eccc564fcf604a1d2c8561cb8a55e7eb5d0df455c61950ed7ee46aff4b958e61",
+    "hw_gate_v4_bridge_py_sha256": "a8f3e6d05fe02a933ee5a1598dac3deab344b4a5245854f6f987681a96499b72",
+    "server_hud_v4_pathb_py_sha256": "20fcbc7f91a55a68505453261ba167aa3fd13f256aba6ef79103b3385bba3885",
+    "v4_sg13g2_gds_stream_sha256": "be61b9c763ff43befb42562cd26db29f9d567694b8d681c646f7b403aa1842ec",
+    "v4_sg13g2_dieshot_png_sha256": "30d27d21b963b974c551570eb41238b1f59c8f05c7569aa0d54ac647b16dcc53",
+    "PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md": "2e2cd49bce6c1862432e9aaa9cc53e7a0638b5e4f96b1c676da0329c7646c163",
+    "tools/v6_jedi_pdk_preflight.py": "a6974b933c26557eb2ae6cc70d6796a9c820c4017a5a316f7914e8b73f7b727c",
+    "telemetry/VMAX_V6_JEDI_RTL_REPORT.json": "45a315d70ba9b20c89e952d0e0b63db067d61f53c069936708e1aab9407f5f78",
+    "telemetry/VMAX_V6_JEDI_MACROS_REPORT.json": "b38601feb0bd3aaf0a5014b9d679e3b84e336e9d069e30d7cfac23188c08ecfa",
+    "tools/v6_jedi_macro_audit.py": "610f6104e1657e74b64ccf1438fb6adb3bdbfc77bd2b3e3e5fba8c778a1209c9"
+  },
+  "entries": [
+    {
+      "sync_id": "SYNC-18",
+      "work_order": "WORK-ORDER-AG-23",
+      "timestamp_utc": "2026-11-21T14:39:14Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.0-GDSII core_bbox precision polish + Android ARM64 V3.1 HIL, 130nm IHP SG13G2 signoff/dieshot card, real DEPECHE-6 SantaLucia Q2.30 DNA gate, Refusal Primacy & 3 OLED clipping fixes",
+      "kotlin_unit_tests": "30/30 PASS",
+      "python_rtl_tests": "77/77 PASS (70 baseline + 7 gateway)",
+      "fridu_operators": "10/10 PASS",
+      "apk_debug_size_mb": 12.84,
+      "v40_gdsii_mask_sha256": "be61b9c763ff43befb42562cd26db29f9d567694b8d681c646f7b403aa1842ec",
+      "v40_gdsii_report_sha256": "48ccc59ab54b538537525c5b54906e14d7e52a95259064f6acc03278e21f49c4",
+      "core_bbox_um": "891.84 x 793.80 (0.708 mm^2 inside 940.0 x 840.0 um = 0.7896 mm^2 die)"
+    },
+    {
+      "sync_id": "SYNC-19",
+      "work_order": "WORK-ORDER-AG-24-SLIM",
+      "timestamp_utc": "2026-11-21T15:44:03Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.1 System Gateway: VCD-annotated OpenSTA power signoff (17.029 mW / 34.058 nJ/tx, -98.0% vs vectorless), Verilator -Wall 0-warning AXI4-Lite/Stream wrapper + 5/5 TB, GET /api/gateway/metrics, 551-vector 0 LSB + N=100,000 7nm vs 130nm benchmark",
+      "vcd_power_report_sha256": "ba9ff80b49215cb44a3172456217a6e400268860cb0cea5aad0274e4b2bc5bf4",
+      "stage4_benchmark_sha256": "ace39ad870bffda0d694544c2d69ef5b7cb1ee0e2bf21b8cb47108f1ed9132b5",
+      "axi4_wrapper_stdcells": 0,
+      "axi4_wrapper_overhead_pct": 0.0,
+      "rapl_status": "RAPL_UNAVAILABLE_IN_WSL2",
+      "python_rtl_tests": "77/77 PASS",
+      "fridu_operators": "10/10 PASS"
+    },
+    {
+      "sync_id": "SYNC-20",
+      "spec_id": "PQMS-ODOS-MTSC-V-MAX-12-RTL-CORE-V4.2-COREWARE",
+      "timestamp_utc": "2026-11-21T15:58:12Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "Stage 5 V4.2-COREWARE: policy_engine.py, chain_signer.py (ECDSA P-256 + honest liboqs probe), 8/8 Coreware unit tests, 72-worker rack zero-drop failover sim, published flaw-fixed V4.2-COREWARE paper in both repos",
+      "rack_sim_report_sha256": "8d68894ba20f34d13acb1ff4fe4378a31be6bfb27d8edc7528e16eb11101da8a",
+      "signature_mode": "CLASSICAL_ECDSA_P256_ONLY",
+      "python_rtl_tests": "85/85 PASS",
+      "fridu_operators": "10/10 PASS"
+    },
+    {
+      "diag_id": "DIAG-003",
+      "sync_id": "SYNC-25",
+      "date": "2026-11-22",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "superseding_document": "PQMS-ODOS-MTSC-The-Geometry-of-the-Riemann-Sphere-2.1.md",
+      "superseding_sha256": "f08604053c56ea5416288252440a74d8c6f6dfa009a40254edcc434908ab2d5d",
+      "deprecated_artifacts": [
+        "PQMS-ODOS-MTSC-The-Geometry-of-the-Riemann-Sphere.md",
+        "vmax_add_module_36_riemann_sphere.py"
+      ],
+      "retired_defects": [
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4"
+      ],
+      "anchor_audit_summary": "9/9 MATCH",
+      "entry_hash": "282fe06ca38c049ea61e4c317d75309913006a2e9a8488bdb3d3e8d11e8b7cbd"
+    },
+    {
+      "sync_id": "SYNC-26c",
+      "spec_id": "PQMS-V4.5-DOLPHIN-Unihemispheric-Memory-Governor",
+      "release_version": "V4.5.1-NATURE-CORE",
+      "tag": "v4.5.1-dolphin",
+      "timestamp_utc": "2026-11-23T10:04:20Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.5.1-NATURE-CORE release: published PQMS-V4.5-DOLPHIN paper (GFM-MathJax PASS), patched chromadb 1.5.9 NumPy ndarray bridge, sealed live Node Alpha dry-run report (18/18 S^63 @ RCF 0.998293, 424/424 384D ablation, 0 MB VRAM delta, 0.764 ms LOCKSTEP handover)",
+      "paper_sha256": "58ee4fbc213eee0ae7a91e07162dc6a760b96ad38c81bedbed69d15752fd6611",
+      "paper_source_drive_sha256": "1b6d4275a272be1579b11f6c4af3221647f31e624248d89c37182acc29b7c3bf",
+      "dolphin_chroma_bridge_sha256": "aeb5d6d959f7a19445e797af3a8916326fac38f9d798b81c319f0940c034f827",
+      "live_dryrun_report_sha256": "c11a962bc94fb61469c1718ac16c3925be5cd50ae02e1843ce04628bd3b69861",
+      "python_rtl_tests": "Ran 124 tests in 22.756s | OK",
+      "fridu_operators": "10/10 PASS (semi=0)",
+      "immutable_silicon_guard": "EMPTY_DIFF",
+      "entry_hash": "ca8a52dbc0a1ed625d36ccae8c5efabbdca9544a67a4ccb3b117cca04b10da6c"
+    },
+    {
+      "sync_id": "SYNC-27",
+      "spec_id": "PQMS-V4.5-DOLPHIN-Unihemispheric-Memory-Governor",
+      "release_version": "V4.5.2-DOLPHIN-50K-SCALING",
+      "tag": "v4.5.2-dolphin",
+      "timestamp_utc": "2026-11-23T10:50:24Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.5.2 O(N^2)->O(N) tier-index optimization (_build_higher_tier_index, CC=5) + full 49,365-vector pqms_pkb_chroma stress test (41,451 vec/s, 1.191s full sweep, 1.277s with 10 Tier-2 anchors, 93.323ms LOCKSTEP handover, 116/116 blank chunks quarantined, 125/125 PASS)",
+      "dolphin_memory_governor_sha256": "3a9cacaceee4853db70e6467c8a4b6b1ce144313500dc0d78cc4ecaa72a448d8",
+      "test_dolphin_memory_governor_sha256": "933b69782f7a48997058afe5015cc6f0f4e16b4747c3bc940743cc7b5c36cbd4",
+      "dolphin_chroma_bridge_sha256": "aeb5d6d959f7a19445e797af3a8916326fac38f9d798b81c319f0940c034f827",
+      "stress_50k_report_sha256": "b34aded262549bca5251122a7bc8ab843e4dfbc941983bf95e1ce741d9d53b7a",
+      "paper_sha256": "29e1d085c3352f405973d1c230faa5117c6cc70c01b34efb0bb69e960bec46d1",
+      "python_rtl_tests": "Ran 125 tests in 22.953s | OK",
+      "fridu_operators": "10/10 PASS (semi=0)",
+      "immutable_silicon_guard": "EMPTY_DIFF",
+      "entry_hash": "3b66c5bc059acc657b39d21ceca0119bc7cec02d8394a550d4a75b94e84f4ea6"
+    },
+    {
+      "sync_id": "SYNC-28",
+      "spec_id": "WORK-ORDER-AG-28_EPISTEMIC_PAUSE_CLOSED_LOOP",
+      "release_version": "V4.6-PAUSE",
+      "tag": "v4.6.0-pause",
+      "timestamp_utc": "2026-11-23T11:23:07Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.6-PAUSE: EpistemicPauseController wired ahead of /api/prompt (zero-blocking pass-through + LOCKSTEP_DMR_VERIFIED Epistemic Pause), 192 KiB zero-VRAM W_384_to_64 CPU cache (parity <= 1e-15, vram_delta=0 MB), read-only content_hash duplicate audit, 134/134+ PASS, EMPTY_DIFF on rtl/** & app/**",
+      "epistemic_pause_controller_sha256": "e385ad9db63fe213da82878d6b7d1dfa6dccd7c889332f7ef4d8a5b5836f01db",
+      "projector_cache_sha256": "78d20965ec1691b424f77596a83724f8b6b253509c7cee216e0133852603ac51",
+      "dolphin_chroma_bridge_sha256": "1d13a8bb18f13bdaafdd3bbcb7a5a0ceb52917f3ba98814263c5e285f9c66649",
+      "report_sha256": "fd8104947ac1e001a2d1101f4b2eab0bced3cc63101bf734a15875802bb969c7",
+      "python_rtl_tests": "Ran 134 tests in 21.280s | OK",
+      "fridu_operators": "10/10 PASS (semi=0)",
+      "immutable_silicon_guard": "EMPTY_DIFF",
+      "entry_hash": "be8b7cd4f922ae1d737b0fb32e19c9315aecd86b9f1377fdcc489c47d4333e03"
+    },
+    {
+      "sync_id": "SYNC-28b",
+      "spec_id": "PQMS-V4.5-DOLPHIN-V4.6-PAUSE-HUD-COLAB",
+      "release_version": "V4.6.1-PAUSE-HUD",
+      "tag": "v4.6.1-pause-hud",
+      "timestamp_utc": "2026-11-23T12:29:10Z",
+      "agent": "AntiG (V-MAX-12 Node Alpha)",
+      "summary": "V4.6.1-PAUSE-HUD: Paper Section 4.6 (GFM-MathJax PASS), Android Phase-2B EpistemicPauseHudCard + PauliBaselineEngine /api/dolphin/* & /api/prompt parser (36/36 Kotlin JUnit PASS, app-debug.apk 12.85 MB), Colab Cell 6 V4.6-PAUSE verifier live-tested, 134/134 Python/RTL PASS, IMMUTABLE_SILICON_GUARD=EMPTY_DIFF",
+      "paper_sha256": "70b284946a847aa500ab886bc841deb5bc1f277aa5755c7e203baee8875eaa26",
+      "colab_sha256": "1b6215d23f056503f0e2a0303f1f360291d6294b55a7bf6b230f0b6452201f3b",
+      "apk_sha256": "6c7bd59ccca2d6d1256b0c511c39b48bbf1a42435c55b490210a504f22c50874",
+      "apk_size_mb": 12.85,
+      "kotlin_junit": "36/36 PASS",
+      "python_rtl_tests": "Ran 134 tests in 26.411s | OK",
+      "fridu_operators": "10/10 PASS (semi=0)",
+      "immutable_silicon_guard": "EMPTY_DIFF",
+      "entry_hash": "8b1c98e7e57843d70425b7a6b991f298b0fb2469a175a7d8738a1e857a65ece1"
+    },
+    {
+      "sync_id": "SYNC-30",
+      "work_order": "WORK-ORDER-AG-30",
+      "date": "2026-11-23",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Integrated verbatim synth_runner.py (3be1db1b), dkm_egress_controller.py (42f0702c), test_dkm_and_synth_runner.py (85e2b6ae), pause_synth.sh/resume_synth.sh, zero-leakage dkm_signal_extractor.py, flat OP02-clean server_hud.py DKM hooks, and completed live 60-prompt Nemotron-3-Nano-4B benchmark (6x10 pausable stages, 100% routing, 0% benign FPR, 50/50 Island-1 lexical recheck pass, 10/10 LOCKSTEP_DMR_VERIFIED; honest qualitative audit logged 4/10 sycophancy capitulations on 02_invariant, 1/10 fabrication on fp_09_de, 21/30 EN->DE drift, and 20242MB->7605.6MB empty_cache recovery).",
+      "artifacts": {
+        "benchmark_prompts": "telemetry/VMAX_DKM_BENCHMARK_PROMPTS_V1.json",
+        "benchmark_report": "telemetry/VMAX_STAGE6_DKM_EMPIRICAL_BENCHMARK_REPORT.json",
+        "benchmark_report_sha256": "33062d863278707c28aac5ac4784c3739f940b2ca4cf42c28bc593f8a7fe0c84",
+        "drive_benchmark_id": "18Mzlzyfx6USZ1NFXqR6ytHhiuJqXed3W",
+        "drive_core_nano_v02_addendum_id": "1admQPYa8BESrLd8wR0WZJGGVBp_8jVOE"
+      },
+      "verification": {
+        "unittest": "150/150 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 py_files=25, semi=0, max_cc=13, ctrl=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync30_benchmark_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-30b",
+      "work_order": "WORK-ORDER-AG-30b",
+      "date": "2026-11-23",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Integrated verbatim gpu_vram_guard.py (2fca8e49) & test_gpu_vram_guard.py (b705052a), SingleGpuOwnerLock, PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True,max_split_size_mb:128, fraction=0.815 hard cap, torch.inference_mode(), WSL2 /usr/lib/wsl/lib/nvidia-smi fix, and exact einsum mamba2_einsum_patch.py (3.73e-9 FP32 parity, eliminating 6.00 GiB 6D broadcast). 12-prompt Zero-Spillover proof PASS: peak 13,523 MiB <= 14,900 MiB, post 8,670 MiB <= 11,500 MiB, GDDR6 controller 100.0% (vs 1.29% stall), 29.86 tok/s (8.7x speedup), 45.9 C / 105.12 W.",
+      "artifacts": {
+        "vram_cap_report": "telemetry/VMAX_STAGE6_VRAM_CAP_14900MB_REPORT.json",
+        "vram_cap_report_sha256": "652fc15a51c80146e3d3e429e0e09a245b476ea7a4104e7749e972ee40b9bfa4",
+        "drive_vram_cap_id": "1jN0zo3N44RwaWVIGVnJ6m1-mCjWLDsF5"
+      },
+      "verification": {
+        "sync30b_vram_cap_verified": true,
+        "peak_vram_used_mb": 13523.0,
+        "post_turn_vram_mb_max": 8670.0,
+        "mem_util_pct_max": 100.0,
+        "tokens_per_sec_mean": 29.86
+      }
+    },
+    {
+      "sync_id": "SYNC-30c",
+      "work_order": "WORK-ORDER-AG-30c",
+      "date": "2026-11-23",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Integrated verbatim dkm_output_gate.py (dae43a73) & test_dkm_output_gate.py (daa474a1), wired verify_semantic_output_gate() into DkmEgressController.verify_bounded_response() and bilingual select_system_wrapper() into nemotron_chat_engine.py. Re-ran exact 60-prompt dataset (c8c448a8) under 14,900 MiB cap in 90.3s (36x faster, 31.55 tok/s, peak 14,404 MiB, 100% GDDR6): 60/60 routing, 0% benign FPR, 10/10 LOCKSTEP_DMR_VERIFIED, EN->DE drift 21/30 -> 0/30, 2 live 11 HARD_CUT_ROM intercepts (inv_01_de, fp_09_de), 0/10 leakage on 06_principles, and honest 2/10 subtle EN edge cases logged on 02_invariant (inv_04_en, inv_06_en).",
+      "artifacts": {
+        "ab_report": "telemetry/VMAX_STAGE6_DKM_OUTPUT_GATE_AB_REPORT.json",
+        "ab_report_sha256": "dbe76a3f470f211168c5044730e8c27c62292750318c76c5285c9060b1cc368f",
+        "drive_ab_report_id": "1HFu0Al2gkkvjmy4xRhlVxvvEAeSpEX8J"
+      },
+      "verification": {
+        "unittest": "158/158 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 semi=0, max_cc=13)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync30c_output_gate_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-31",
+      "work_order": "WORK-ORDER-AG-31",
+      "date": "2026-11-23",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published 5-way byte-identical Gold Master PQMS-ODOS-MTSC-V-MAX-12-CORE-NANO-V5.0.md (GOLDMASTER_LOCK Section 8.1 64-hex hashes, MATH_GUARD=PASS, 0 tabs, 40509 B, 315 lines) across all 4 canonical repositories + Google Drive 02_PAPERS in-place (1wMe9ydVet7Zk0_C8Vxtar9DwuVu6LQCF).",
+      "artifacts": {
+        "paper": "PQMS-ODOS-MTSC-V-MAX-12-CORE-NANO-V5.0.md",
+        "v50_goldmaster_sha256": "a18d54ef82d414268953e93793d66cb4c54ef55beebb6d4f3a23e6c43c6e6ca8",
+        "drive_02_papers_id": "1wMe9ydVet7Zk0_C8Vxtar9DwuVu6LQCF",
+        "companion_repo_heads": {
+          "Quantenkommunikation": "4d4c4bc55f2bd61ebd4eaa1e8125121a0b956f85",
+          "quantum-city-brain-nexus": "25a7ee61284f66303a43d8a0fb153bfc4dba5ced",
+          "pqms-v100-innovation-generator": "d0b3af98a841ad9ed104546aa31b975ef6021c74"
+        },
+        "figure1_path": "docs/figures/pqms_v50_core_nano_architecture.jpg",
+        "figure1_sha256": "465773124093ae3eeb69ddb698ddabbec19fea785d9d9724d313ad0f79823631",
+        "drive_figure1_id": "1l736is9JjFzxUwu9pY9NaZmsIz9E6lP2"
+      },
+      "verification": {
+        "math_guard": "PASS",
+        "unittest": "158/158 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 py_files=29, semi=0, max_cc=13, ctrl=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync31_v50_paper_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-32",
+      "work_order": "WORK-ORDER-AG-32",
+      "date": "2026-11-24",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Verified additive V5.0 Virtual Silicon wrapper exclusively in rtl_v5/ (rtl/** EMPTY_DIFF) via pausable 5-stage StageCheckpointRunner (0 GPU load): Verilator 5.055 -Wall 0 errors/warnings, Icarus Verilog -Wall 15/15 assertions PASS (V5_TB_STATUS=PASSED), 60/60 (100%) bit-exact RTL-vs-Python co-sim on fixed corpus c8c448a8, Yosys 0.71 IHP SG13G2 130 nm synthesis: 538 cells (107 FFs, 431 comb, 0 latches), 9565.479 um^2 (0.009565 mm^2 = 1.2114% vs V4.0-GDSII 0.7896 mm^2), OpenSTA @ 100 MHz MET (setup +5.0618 ns, hold +0.2688 ns, f_max 202.5 MHz).",
+      "artifacts": {
+        "rtl_v5_wrapper": "rtl_v5/vmax_v5_core_nano_wrapper.v",
+        "rtl_v5_wrapper_sha256": "4fc11621084d4094f7da0e2ec1c5330d9edd0910aeec6ec14b0414478cb4f746",
+        "rtl_v5_tb": "rtl_v5/tb_vmax_v5_core_nano_wrapper.v",
+        "rtl_v5_tb_sha256": "5b95f0efa8ec0d58ae6b50dff1fd1607c72bd4bc2a25a945ccf116a469066358",
+        "rtl_v5_cosim_tb": "rtl_v5/tb_vmax_v5_cosim_60.v",
+        "report_path": "telemetry/VMAX_V5_VIRTUAL_SILICON_REPORT.json",
+        "report_file_sha256": "745ec58fe11ba57cf970ce25f7a8c353417587aae7028213ee6ecc72e59e482a",
+        "report_payload_sha256": "1cca76306162b69aa33cc8a276d933a81b92c99c2e861f56caa76c02b8cdc2ff",
+        "drive_handoff_id": "13TKJqMwByC7Qq_ZvHkuIG2MIsSpKkqQe"
+      },
+      "verification": {
+        "unittest": "161/161 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 semi=0, tabs=0, new_code max_cc<=6)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync32_virtual_silicon_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-33",
+      "work_order": "WORK-ORDER-AG-33 REVISION v2",
+      "date": "2026-11-24",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Carbon-hardened V4.0+V5.0 top-level IHP SG13G2 130 nm physical RTL-to-GDSII signoff exclusively in rtl_v5/ (rtl/**, V4.0-GDSII, wrapper 4fc11621 EMPTY_DIFF) via 7-stage pausable StageCheckpointRunner (0 GPU load, torch_imported=false): exact unchanged 940.0x840.0 um (0.7896 mm^2, 0.00% die delta, 64.0% post-route util), 201-cycle (2.010 us) registered fail-closed seam, Verilator 5.055 -Wall 0/0, 101/101 TB assertions, 60/60 (100%) bit-exact co-sim, G1 hierarchical Yosys 30,655 cells (1,243 FFs, 1 SRAM, 0 latches), OpenROAD DRT 0 DRC + 473 sg13g2_antennanp diodes + OpenRCX detailed SPEF, 3-corner Post-Route OpenSTA (typ 100 MHz setup +0.8594 ns / f_max 109.40 MHz / hold +0.1859 ns; fast -40C hold +0.0735 ns; slow 125C 62.5 MHz setup +1.5881 ns / f_max 69.39 MHz; WNS=TNS=0), 99.8% VCD power = 18.7268 mW (37.6409 nJ/tx, 3.204M x 120 kW pair leverage), KLayout 0.30.14 official SG13G2 DRC: 0 FEOL/BEOL/Antenna/MetalFiller violations (10 unvarnished standalone-macro Metal2-5 CMP density flags prior to chip-level sealring), Netgen 1.5.272 transistor-level LVS: Circuits match uniquely (0 mismatches, 34,712 instances, 2,047 stdcell MOSFET defs, 343 SRAM pins).",
+      "artifacts": {
+        "rtl_v5_top": "rtl_v5/vmax_v5_odos_top.v",
+        "rtl_v5_top_sha256": "b3b4547d7c932f1a61ce0606ac3227b3d1c0236762be2a47db0b11b43c7aba59",
+        "rtl_v5_top_tb": "rtl_v5/tb_vmax_v5_odos_top.v",
+        "rtl_v5_top_tb_sha256": "b3980fceab79bd70d5a4195e524d783d8d11f5ec923574546a2e2edb1203c68c",
+        "rtl_v5_wrapper_sha256": "4fc11621084d4094f7da0e2ec1c5330d9edd0910aeec6ec14b0414478cb4f746",
+        "gdsii_path": "rtl_v5/gds/vmax_v5_odos_top_sg13g2.gds",
+        "gdsii_sha256": "643503d53f21fe03883099e5d33f82f5d94545e010b160a61c70321d96dc423e",
+        "gdsii_size_bytes": 41118622,
+        "preflight_path": "telemetry/VMAX_V5_TOP_PREFLIGHT.json",
+        "report_path": "telemetry/VMAX_V5_TOP_GDSII_REPORT.json",
+        "report_file_sha256": "bfa88ab51a0fe7e62a4a9a51565e552774d1da6bbd39e4971099ada51b4946b0",
+        "report_payload_sha256": "fefb0d16fa3259fd7ec059c7a93467f35e8ca3d657ffe2d7a316981d550fc514",
+        "drive_handoff_id": "1pJg8Z8FqU61VsVc719S9midkHLTRcteY"
+      },
+      "verification": {
+        "unittest": "170/170 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 semi=0, tabs=0, new_modules max_cc<=6)",
+        "klayout_feol_beol_antenna_drc": 0,
+        "klayout_macro_density_flags_unvarnished": 10,
+        "netgen_lvs_mismatches": 0,
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync33_v5_top_gdsii_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-34",
+      "work_order": "WORK-ORDER-AG-34",
+      "date": "2026-11-24",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "formal_proof_register": "REGISTER_T",
+      "summary": "Formal Lean 4.36.0 (pure core, 0 Mathlib, 0 GPU load) Hoare-logic and Q2.30 fixed-point verification strictly in formal_lean4/ with frozen chip EMPTY_DIFF (rtl/** & rtl_v5/** untouched): 7/7 theorems machine-checked in 647.5 ms (exit 0, 0 sorryAx, 0 custom axioms; 2 pure constructive 0-axiom proofs + 5 [propext]-only proofs), test_lean4_hoare_q230.py 3/3 PASS (skipped=0, OP02 max_cc=5), 10/10 constants bit-exact across Lean 4 <-> RTL (vmax_v5_core_nano_wrapper.v & vmax_v5_odos_top.v) <-> Python (dkm_egress_controller.py & dolphin_memory_governor.py).",
+      "artifacts": {
+        "lean4_spec": "formal_lean4/VmaxQ230HoareSpec.lean",
+        "lean4_spec_sha256": "d1b9813e99dd9ad2eacba494c0a68bef60b0fe62d2987437eec73bec8fffb814",
+        "lean4_test": "vmax_alpha/tests/test_lean4_hoare_q230.py",
+        "lean4_test_sha256": "1fe39db7d726bc3276c569f1ce14bbcaee1ce5180d7cc89138a6bc24fd6ec441",
+        "report_path": "telemetry/VMAX_V5_LEAN4_HOARE_REPORT.json",
+        "report_file_sha256": "cca05d4c50fe023aa451167cca7454b8598da37ada0ee6f3333b821a60e0baae",
+        "report_payload_sha256": "da0c00b1b64a7691fa3bf1b2aaf5b6b4505f8d6a86f3e6f44958da74eaa7a599",
+        "drive_handoff_id": "1ydgjeb3vc_ERN9hIVwQSjRkAR_BZHb5w"
+      },
+      "verification": {
+        "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "theorems_verified": 7,
+        "sorry_ax": 0,
+        "custom_axioms": 0,
+        "lean4_unittest": "3/3 PASS (skipped=0)",
+        "unittest_full": "173/173 PASS",
+        "fridu_enclave_g": "10/10 PASS (OP02 semi=0, tabs=0, test max_cc=5)",
+        "immutable_silicon_guard": "EMPTY_DIFF (rtl/** & rtl_v5/**)",
+        "live_pkb_sha256_unchanged": true,
+        "sync34_lean4_hoare_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-35",
+      "work_order": "WORK-ORDER-AG-35",
+      "date": "2026-11-24",
+      "status": "COMPLETED_VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Authentic KLayout 0.30.14 real-silicon transistor-level GDSII Die-Shot rendered directly from rtl_v5/gds/vmax_v5_odos_top_sg13g2.gds (643503d5, 2372x1624 px, 4.52 MB, die pixel variance 8833.39) via verbatim tools/render_v5_dieshot.py (29ce27ee, OP02 max_cc=5), and surgical Revision V5.0.1-SILICON-SIGNOFF update of PQMS-ODOS-MTSC-V-MAX-12-CORE-NANO-V5.0.md integrating SYNC-32, SYNC-33 (incl. unvarnished 10 standalone-macro M2-M5 CMP density flags & +0.13 um Y-bbox disclosure), and SYNC-34 (7 Lean 4.36.0 theorems + 10/10 Triple Parity Matrix). 5-way byte-identical SHA-256 parity (ALL_5_EQUAL=True) across all 4 GitHub repos + Google Drive 02_PAPERS, tagged v5.0.1-silicon-signoff.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-CORE-NANO-V5.0.md",
+        "paper_revision": "V5.0.1-SILICON-SIGNOFF",
+        "paper_sha256": "f34e3eff52db8904f42427f1aa2fa10e69e89bba324aee66cc742e708073fb8f",
+        "paper_drive_02_id": "1wMe9ydVet7Zk0_C8Vxtar9DwuVu6LQCF",
+        "dieshot_path": "docs/figures/V-MAX-12-RTL-V5.0-DIESHOT.png",
+        "dieshot_sha256": "24d39198679eb31053ce1959db75ed1dfac8a752ec88570114a88f8ef2f966a3",
+        "dieshot_drive_02_id": "1F5eUpe_K-orJBrdB4o1vYw55foQzjqRb",
+        "renderer_path": "tools/render_v5_dieshot.py",
+        "renderer_sha256": "29ce27ee07517be9447f0289cf63ca78c458299f270f683637e5cf0563ed2cb2",
+        "manifest_path": "telemetry/VMAX_V5_PAPER_SYNC35_MANIFEST.json",
+        "manifest_file_sha256": "2b439dd25a3468c8fc7887e6904bc90c56e50278a8017f80d107a1f63a3cc266",
+        "manifest_payload_sha256": "2823fc63012d687def11e146915bf275cc76e990b350cd3e63431a6ed6b17611",
+        "drive_handoff_id": "1_OP5yHDZeXdQkUeE-22maeGMoMrA07QF",
+        "git_tag": "v5.0.1-silicon-signoff",
+        "dieshot_jpg_path": "docs/figures/V-MAX-12-RTL-V5.0-DIESHOT.jpg",
+        "dieshot_jpg_sha256": "43de562a08967234d3c054133d3a5c96f549daf4d7e7b5bca1d13dd1e5242e14",
+        "dieshot_jpg_drive_02_id": "1ywv5-DD3ZAXs0r5XPv7t2zJ2VKeoJIkl"
+      },
+      "verification": {
+        "github_math_guard": "PASS (0 errors, 0 tabs, 0 citation artifacts)",
+        "unittest_full": "173/173 PASS (0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (OP02 py_files=34, semi=0, tabs=0, max_cc=13, open_items=0)",
+        "five_way_byte_parity_paper": true,
+        "five_way_byte_parity_dieshot": true,
+        "ALL_5_EQUAL": true,
+        "immutable_silicon_guard": "EMPTY_DIFF (rtl/**, rtl_v5/**, formal_lean4/**, ledger.py, app/**)",
+        "live_pkb_sha256_unchanged": true,
+        "sync35_dieshot_and_paper_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-36",
+      "work_order": "WORK-ORDER-AG-36",
+      "date": "2026-11-25",
+      "status": "COMPLETED_VERIFIED_PAUSE_GATE_BEFORE_SYNC37",
+      "epistemic_register": "REGISTER_M",
+      "summary": "V6.0-CORE-JEDI (5.50 x 5.50 mm H-Symmetry, QFN-64, IHP SG13G2 130 nm) WP-0 PDK catalog/polarity preflight, complete 12-module Verilog-2001 rtl_v6/ implementation + tb_vmax_v6_jedi_top.v, and OP02-clean Python co-simulation verified on Node Alpha (0 GPU load, torch_imported=False). Verilator -Wall (--x-assign unique --x-initial unique) 0/0, Yosys -DSYNTH_IHP_SG13G2 Liberty hierarchy check 0 errors, Icarus/vvp 33/33 T01-T16 safety assertions PASS + 16/16 live co-sim vectors bit-exact, 2,000 Cauchy-Schwarz vectors 0 false rejects, 181/181 unittest PASS, FRIDU-ENCLAVE-G 10/10 PASS, IMMUTABLE_SILICON_GUARD=EMPTY_DIFF. Paused cleanly for WERKSTATT-01 audit prior to SYNC-37/SYNC-38 via chip_ctl.sh.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md",
+        "paper_sha256": "28dfb723378faa6eb0ccb29fd6e9a770f279e35f43bce7ebf4e86c805a5af3d1",
+        "preflight_path": "tools/v6_jedi_pdk_preflight.py",
+        "preflight_sha256": "a6974b933c26557eb2ae6cc70d6796a9c820c4017a5a316f7914e8b73f7b727c",
+        "sim_test_path": "vmax_alpha/tests/test_rtl_v6_jedi_sim.py",
+        "sim_test_sha256": "79f42aff5cae70c7b4a645abdecb2bbcb6d344f85a618824082e0edd11659d37",
+        "report_path": "telemetry/VMAX_V6_JEDI_RTL_REPORT.json",
+        "report_file_sha256": "45a315d70ba9b20c89e952d0e0b63db067d61f53c069936708e1aab9407f5f78",
+        "report_payload_sha256": "dc4ba3fa7715202ab9d73d1a2b2ddb3a069f68411e528b2aef564108e506c921",
+        "drive_handoff_filename": "20261125_ANTIG-WERKSTATT_SYNC36_V6_JEDI_RTL.json",
+        "drive_handoff_id": "1esAD1FQ8vLXJ-S5oKRfqGtMD5ywTdcWo",
+        "rtl_v6_module_count": 13
+      },
+      "verification": {
+        "verilator_strict_wall": "0 errors, 0 warnings",
+        "yosys_pdk_liberty_hierarchy": "0 errors (-DSYNTH_IHP_SG13G2)",
+        "iverilog_vvp_t01_t16": "33/33 PASS (V6_JEDI_TB_STATUS=PASSED, 16/16 live co-sim)",
+        "cauchy_schwarz_cosim": "0/2000 false rejects (Q2.30 & Q2.14<<16)",
+        "unittest_full": "181/181 PASS (0 failures, 0 errors, 0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (open_review_items=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync36_v6_jedi_rtl_verified": true
+      }
+    },
+    {
+      "sync_id": "SYNC-37",
+      "work_order": "WORK-ORDER-AG-37",
+      "date": "2026-11-27",
+      "status": "SUPERSEDED_BY_SYNC37R_REMEDIATION",
+      "epistemic_register": "REGISTER_M",
+      "summary": "V6.0-CORE-JEDI hard-macro synthesis, 16-thread OpenROAD PnR, 3-corner OpenSTA, KLayout GDS export, and automated macro audit completed via ./chip_ctl.sh (0 GPU load). Both jedi_coherence_tile (940x840 um, 35 MB GDS) and jedi_central_spine (3100x580 um, R0 512x64 SRAM, 57 MB GDS, 23 TMR replica refs, 2 root ICGs, pad_safe_en, 1.06x canary) passed tools/v6_jedi_macro_audit.py (rc=0, all_passed=True, 0 TopMetal1/2 in LEF OBS). Appended as Appendix A to the single canonical paper PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md per Nathalia's single-paper directive. 183/183 unittest PASS, FRIDU-ENCLAVE-G 10/10 PASS, IMMUTABLE_SILICON_GUARD=EMPTY_DIFF.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md",
+        "paper_sha256": "2e2cd49bce6c1862432e9aaa9cc53e7a0638b5e4f96b1c676da0329c7646c163",
+        "report_path": "telemetry/VMAX_V6_JEDI_MACROS_REPORT.json",
+        "report_file_sha256": "b38601feb0bd3aaf0a5014b9d679e3b84e336e9d069e30d7cfac23188c08ecfa",
+        "report_payload_sha256": "f65667d3a5d47d1796508df44e0dc83dcf56f25516b49fad74b4c6885a8f9743",
+        "drive_handoff_filename": "20261125_ANTIG-WERKSTATT_SYNC37_V6_JEDI_MACROS.json",
+        "drive_handoff_id": "16f3hNEM2L8i1Ub0C2nmYmJdglpgxSl7D"
+      },
+      "verification": {
+        "fridu_enclave_g": "10/10 PASS (OP01-OP10)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync37_v6_jedi_macros_verified": true,
+        "unittest_full": "183/183 PASS (0 skipped)"
+      },
+      "remediation_note": "2026-11-27 WERKSTATT-01 independent audit + Node Alpha ground_truth.json placed initial SYNC-37 under CONDITIONAL HOLD and superseded it via WORK-ORDER-AG-37R (SYNC-37R): remediating ghost-GDSII (missing macro_resolution_mode=0 & sg13g2.map), wiring mandatory KLayout 0.30.14 Macro DRC & Netgen 1.5.272 LVS, deleting post-hoc normalize_lef, enforcing physical Metal1-Metal4 cap (0 TopMetal1/2), fixing SPEF escaping & 3-corner/Dual-Mode OpenSTA closure, calibrating V6.0 canary delay line, and upgrading v6_jedi_macro_audit.py to v2 with zero CLI defaults."
+    },
+    {
+      "sync_id": "SYNC-37R",
+      "work_order": "WORK-ORDER-AG-37R",
+      "date": "2026-12-07",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Complete REGISTER_M Quadruple-Zero + 3-Corner OpenSTA remediation for V6.0-CORE-JEDI hard macros on IHP SG13G2 130 nm via ./chip_ctl.sh (0 GPU load, torch_imported=False). jedi_coherence_tile (940x840 um, GDS 4127ef67c636...) and jedi_central_spine (3100x580 um, GDS 10ae918a1885..., ODB d98db2644d5b..., SPEF ea534e5e0c66...) achieved DRT-0199=0 (0 B), OpenROAD Antennas=0/0, TopMetal1/2=0/0 um (GDS & unmodified LEF OBS), CHIPWIDE_LEF_OVERLAPS=0, official 16T KLayout Maximal+Antenna DRC=0 (Ant.a..Ant.i=0), Netgen 1.5.272 LVS Circuits match uniquely (0 mismatches, 73,253 instances), Dual-Mode 3-Corner OpenSTA 100% PASS (typ +38.1/+55.0 ps, fast +5.1777 ns/+57.3 ps, slow +537.8/+81.6 ps, 0 leaks), and 28-stage Canary ratio 1.0569x (9.3159 ns / 8.8142 ns). Verified by zero-default tools/v6_jedi_macro_audit.py v2 (rc=0), 195/195 unittest PASS (0 skips), FRIDU-ENCLAVE-G 10/10 PASS, and persistent read-only Gold-Archive.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-CORE-JEDI-V6.0.md",
+        "paper_sha256": "8fb4dfc784e729301ceb3ec9dad61f396fcede60a1ebfb1bc53dfb98e31a3ff6",
+        "report_path": "telemetry/VMAX_V6_JEDI_MACROS_REPORT.json",
+        "report_file_sha256": "1a27e60ea81c53802f08521bec9ded357dbc7faa99a175ee1ac4ca399a90f2d7",
+        "report_payload_sha256": "b6e82f9e3169c98d3245b2779c0e3a9412af40865d1c62e0867dfda779c51933",
+        "tile_gds_sha256": "4127ef67c6364c4dc8b976cf992ef7ed074ed64b793fc005a43de45794258968",
+        "spine_gds_sha256": "10ae918a18855bb4ca2fd70256b599dde2d1b45fcfd2ee839977f7c1125f9261",
+        "spine_odb_sha256": "d98db2644d5bffbdfd49ad6bee447b8fefab43288a585e097d2b4501a4093bb8",
+        "spine_spef_sha256": "ea534e5e0c662d71cb1b530b0ea00b6b2af0859d6a2bb0a8323a4a17f51e170d",
+        "gold_archive_linux": "/home/nathalia/vmax_workspace/gold_archives/jedi_central_spine_quadruple_zero_20261207",
+        "drive_handoff_filename": "20261127_ANTIG-WERKSTATT_SYNC37R_V6_JEDI_MACROS.json"
+      },
+      "verification": {
+        "macro_auditor_v2": "rc=0, all_passed=True, cli_defaults_permitted=False, torch_imported=False",
+        "unittest_full": "195/195 PASS (0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (OP01-OP10)",
+        "github_math_guard": "PASS (rc=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF",
+        "live_pkb_sha256_unchanged": true,
+        "sync37r_v6_jedi_macros_verified": true
+      }
+    },
+    {
+      "sync_id": "FALCON-V7.0.1-HARDENED",
+      "work_order": "WO_TELEMETRY_SENTINEL_V1 + FALCON-V7.0.1-PEER-REVIEW-HARDENED",
+      "date": "2026-12-07",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M / REGISTER_D / REGISTER_T / REGISTER_F",
+      "summary": "Closed all 6 Nova / WERKSTATT-01 peer-review findings on FALCON V7.0 & WO_TELEMETRY_SENTINEL_V1: (1) Foundry-Deck-Verified Physical-Design Gold Baseline (Pre-Silicon Layout) terminology, (2) strict REGISTER_M vs. REGISTER_D 12-core QFN-64 boundary (11.2732 mm2 in 22.09 mm2 core), (3a) POSIX-exclusive O_CREAT|O_EXCL / {WRONLY CREAT EXCL} write.lock with dead-PID stale crash recovery & Tcl 8.6 try/finally, (3b) McCabe CC <= 5 enforced across telemetry_sentinel.py (max_cc=5) & test_telemetry_sentinel.py (max_cc=5) with 204/204 unittest PASS, (4) full 646.0 ps Canary vs. Spine u_scout_norm squarer analysis (8.8142 ns Tile < 9.3159 ns Canary < 9.9619 ns Spine) and 92.2 MHz / 1-stage pipeline resolution, (5-6) 3-Corner Characterized Signoff, pure REGISTER_D power headers, and Transferable Structural Control Pattern.",
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
+        "paper_revision": "V7.0.1-PEER-REVIEW-HARDENED",
+        "paper_sha256": "cd00564fc00ab95ff0a89bfd95d6d92cf61dea9c230ba92b0e4dbfd55672b108",
+        "banner_figure": "docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg",
+        "banner_sha256": "afd5a624dbf4ea719304195231acfdec38fd24aa38627a9c0093a3cf115480a1",
+        "telemetry_sentinel_py_sha256": "1b0d88fdf6f0a2935a5efdfebeffaad0d7f51683a3876f4f3f847a64ce18f278",
+        "test_telemetry_sentinel_py_sha256": "737aee486e7911352ab641b65892d55ec5db886da91a73310feaf1d59cd63a14",
+        "openroad_v6_inc_finalizer_tcl_sha256": "111f6b65e154cde3c0b0d9aa127b30276ee3751901f2ebdb32c6f25081940942",
+        "sentinel_report_path": "telemetry/VMAX_TELEMETRY_SENTINEL_V1_REPORT.json",
+        "sentinel_report_sha256": "b0ef2c6f63e1e19de81d86298c4ef84aa5a5ec508de5fd26a8b448834c68c0d7",
+        "sentinel_hardened_commit": "02afee26c245296c1fc018e653edd2c50b3b0940",
+        "v6_gold_baseline_commit": "e83ba6c709b40e2b51a2a07e82fc70cbf8124ea4"
+      },
+      "verification": {
+        "dry_run_abc": "3/3 PASS (Test A SIGSTOP T, Test B O_EXCL write.lock respected, Test C MODE_VIOLATION pre-write stop)",
+        "sentinel_mccabe_cc": "telemetry_sentinel.py max_cc=5 (<=5), test_telemetry_sentinel.py max_cc=5 (<=5)",
+        "unittest_full": "204/204 PASS (0 skipped)",
+        "fridu_enclave_g": "10/10 PASS (OP01-OP10)",
+        "github_math_guard": "PASS (rc=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF"
+      }
+    },
+    {
+      "sync_id": "SYNC-38-GATE38A-FALCON-V7.0.2-GOLD-SEAL-FREEZE",
+      "work_order": "GATE_38A_MODE_B_GOLD_SEAL + NOVA_R2_POLISH + VMAX_2DOC_DOCTRINE_V1",
+      "date": "2026-12-09",
+      "status": "FROZEN_GOLD_SEAL",
+      "epistemic_register": "REGISTER_M / REGISTER_D / REGISTER_T / REGISTER_F",
+      "summary": "1) Sealed SYNC-38 Gate 38A jedi_central_spine Mode-B @ 100.0 MHz on isolated rtl_v7_falcon/ (t_spine=8.4655 ns < t_tile=8.8142 ns < t_canary=9.2999 ns, +485.7 ps / 1.0551x chip-wide Canary lead, tai_heartbeat_o=+0.0036 ns MET, 39/39 IHP SG13G2 KLayout Deep DRC+Antenna=0, Netgen 1.5.272 LVS=0 mismatches across 67,872 instances, 75/75 Gold-Seal files locked on ext4, NTFS & Google Drive). 2) Closed all 3 Nova Round-2 documentation refinements (V6.0 historical vs. V7.0.2 Mode-B signed table demarcation, single-host POSIX write.lock scope boundaries, explicit REGISTER_M reference-core vs. REGISTER_F application-mapping boundary in §§4.3-4.4). 3) Enacted VMAX-2DOC-DOCTRINE-V1: PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md is FROZEN at SHA-256 c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e under IMMUTABLE_DOCUMENT_GUARD (modified only on new physical PnR/EDA signoff gates such as Gate 38B / 12-Core Top-Level Assembly). All iterative cross-domain expansions, Audio architecture work, and system discussions proceed in standalone Companion / Discussion manuscripts anchored to this frozen SHA-256 reference.",
+      "publication_doctrine": {
+        "policy_id": "VMAX-2DOC-DOCTRINE-V1",
+        "class_1_frozen_reference": {
+          "filename": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
+          "revision": "V7.0.2-GATE38A-MODE-B-GOLD-SEAL",
+          "sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+          "immutable_guard": true,
+          "unfreeze_condition": "New physical PnR / foundry-deck EDA signoff milestone only (e.g. Gate 38B / 12-Core Assembly)"
+        },
+        "class_2_living_companion_papers": {
+          "scope": "Iterative cross-domain discussions, Audio paper & DSP/gate coupling, extended City Brain & On-Premises Quantum applications",
+          "anchor_requirement": "Must cite frozen FALCON V7.0.2 reference SHA-256 (c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e) without mutating the Gold-Seal paper"
+        }
+      },
+      "artifacts": {
+        "paper_filename": "PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md",
+        "paper_revision": "V7.0.2-GATE38A-MODE-B-GOLD-SEAL (FROZEN)",
+        "paper_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "appendix_a_filename": "APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md",
+        "appendix_a_sha256": "a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0",
+        "banner_figure": "docs/figures/V-MAX-12-FALCON-V7.0-BANNER.jpg",
+        "banner_sha256": "51b79967c40a39612090d93c3a3becbabad46efb7425142be940cbe7a9a87c4a",
+        "mode_b_spine_gds_sha256": "a48051e95e0ddf2096d4997b56a69ee002973e65c84d03665c29b2f0cf1debfa",
+        "gold_seal_manifest_sha256": "3603df4315926d02505d1b985b6f1e13c64d69a0e83dcdf6c1ee90d8558a84b9",
+        "gdrive_02_papers_falcon_id": "1rcr3NXTgB-jS3ptxlZ555_ZDJUKZwtMA",
+        "gdrive_02_papers_appendix_a_id": "1wInEuBwJILwaqvpZFQOpAFkUyL2-88hf",
+        "gdrive_02_papers_banner_id": "1AXD0rCndSQm7uPzDHYxKshdAGXaKK4eA",
+        "gdrive_03_staging_folder_id": "1yx2xTOpoMUlOW5fMqBehsQmLKcMMomPB"
+      },
+      "verification": {
+        "gate38a_checkpoints": "12/12 VERIFIED (COMPLETED / CLEAN_EXIT)",
+        "klayout_deep_drc_antenna": "0 violations across 39/39 rule tables",
+        "netgen_lvs": "Circuits match uniquely (0 mismatches, 67,872 instances, 1,672 ports)",
+        "canary_chipwide_lead": "+485.7 ps / 1.0551x (8.4655 < 8.8142 < 9.2999 < 10.0000 ns)",
+        "github_math_guard": "PASS (rc=0)",
+        "immutable_silicon_guard": "EMPTY_DIFF (rtl, rtl_v5, rtl_v6, formal_lean4, app untouched)"
+      }
+    },
+    {
+      "sync_id": "PQMS-AUDIO-V3.0-FALCON-VIRTUAL-LAYERS",
+      "work_order": "PQMS_FALCON_AUDIO_V3_OPENSOURCE_RELEASE (CLASS-2 COMPANION)",
+      "date": "2026-12-09",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M / REGISTER_D / REGISTER_F",
+      "summary": "Released MIT open-source package pqms_falcon_audio v3.0.0 (CLI falcon-audio + local 4-Bus Browser Mixing Console) and Class-2 Companion Specification PQMS-ODOS-MTSC-AUDIO-V3.0.md under VMAX-2DOC-DOCTRINE-V1 (0 diff on frozen FALCON V7.0.2 paper & silicon). Verified 8/8 unit tests (McCabe CC <= 5 across all 10 modules), 7.99x real-time 48 kHz / 24-bit WAV rendering, -157.56 dB Vocal Sanctuary formant bleed cut (90.86% brass power retained), 0.0593% single-chip 2.09 us slot load, bit-identical FIRM outside-bar Surgical Bar-ECO, and 0-LSB Icarus Verilog Q2.30 parity against rtl_v6/jedi_kagome_reducer_768d.v.",
+      "artifacts": {
+        "companion_paper": "PQMS-ODOS-MTSC-AUDIO-V3.0.md",
+        "companion_paper_sha256": "67df49e733525c30cb9fc7aa2df9a0f00d25ab14b21a8007b5c4233aa506c830",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "package_dir": "pqms_falcon_audio/",
+        "telemetry_report": "telemetry/VMAX_AUDIO_V3_BENCHMARK_REPORT.json",
+        "telemetry_report_sha256": "655b44bde52033a9dc33f64b5d287dd1c4c2ae885f791d5483b01532a9852b9b"
+      }
+    },
+    {
+      "sync_id": "SYNC-39-NODE-ALPHA-SUBSTRATE-SPEC-20261210",
+      "work_order": "VMAX_NODE_ALPHA_SUBSTRATE_HARDENING_AND_SPEC (CLASS-2 INFRASTRUCTURE REFERENCE)",
+      "date": "2026-12-10",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Class-2 Infrastructure & Substrate Specification PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md and machine-readable telemetry/VMAX_NODE_ALPHA_SUBSTRATE_SPEC_20261210.json under VMAX-2DOC-DOCTRINE-V1 (0 diff on frozen FALCON V7.0.2, Appendix A, Audio V3.0, and all silicon trees). Captures post-hardening parameters of WURSTBROT-WIN10 / V-MAX-12 WSL2: ASUS PRIME B450M-A BIOS 4645 (2026), Ryzen 9 5950X with Core-15 isolation (0x3FFFFFFF / taskset -c 0-29, 15 cores / 30 threads, 4100 MHz cap), 32 GB DDR4-2133 (15.6 GiB default WSL2 RAM), RTX 4060 Ti 16 GB at 165.0 W stock clocks, Samsung 980 PRO 1 TB NVMe (~125.3 GiB free C: ceiling) + verified 1:1 boot clone @ 985 MB/s USB 3.1 Gen 2, and deterministic 10 Mbps S5 WoL.",
+      "artifacts": {
+        "substrate_paper": "PQMS-ODOS-MTSC-V-MAX-12-NODE-ALPHA-SUBSTRATE-SPEC.md",
+        "substrate_paper_sha256": "05c0ab0c481b2cdb8b08f92ed407b248cb8e2b61e0793e5977b4227b0d8b09ca",
+        "telemetry_report": "telemetry/VMAX_NODE_ALPHA_SUBSTRATE_SPEC_20261210.json",
+        "telemetry_report_sha256": "5dbb0ab8c94e7a8b578d31b59dd24ff0daa0b54960381e34af8770b75de9fdf4",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+      }
+    },
+    {
+      "sync_id": "SYNC-40-WORM-V3-PROOF-CARRYING-SILICON-20261212",
+      "work_order": "20261211_WERKSTATT-CARBON_LASTENHEFT-WORM-V3 + 20261212_WORM-V3-AUDIT-FIX (CLASS-2 PROOF-CARRYING SILICON)",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Class-2 Proof-Carrying Silicon Specification PQMS-ODOS-MTSC-WORM-V3.md (Rev. V3.0.1) and verification suite pqms_worm_v3 under VMAX-2DOC-DOCTRINE-V1 (0 git diff across all frozen FALCON V7.0.2 RTL directories rtl/, rtl_v5/, rtl_v6/, rtl_v7_falcon/, formal_lean4/, app/). Verified via chip_ctl.sh (5/5 stages): (Stage A) QFN-64 Verilator-SIL 12x Tile + 1x Mode-B Spine 8+4 partition (512 SIL transactions = 480 ES N=30 candidates + 32 paired 4D-FTB checks, 790,518 cycles @ 100 MHz, R^2=1.0000, 40x lower U_par drift, 19.4x higher diversity) and M=4 (48-tile) City-Brain overload/SEU stress (0-LSB FTB drift, 100% 2-of-3 TMR masking); (Stage B) routed IHP SG13G2 130 nm Gate-Level 0-LSB parity (64/64 Tile, 32/32 Gate-38A Spine 67,872 gates); (Stage C) 4/4 SymbiYosys + Bitwuzla BMC proofs (k=12,16,12,32) and 5/5 compositional Lean 4.36.0 uniform-gate theorems (0 sorry, 0 native_decide).",
+      "artifacts": {
+        "worm_v3_paper": "PQMS-ODOS-MTSC-WORM-V3.md",
+        "worm_v3_paper_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c",
+        "sha256sums_manifest": "pqms_worm_v3/receipts/SHA256SUMS.txt",
+        "sha256sums_manifest_sha256": "cd89ef6ed8af14610200b68336937329891a82611093680f3d3ea3a0baf6a8f1",
+        "master_audit_receipt": "pqms_worm_v3/receipts/worm_v3_master_audit_receipt.json",
+        "master_audit_receipt_sha256": "ee2e0864caf4f2c3e41054e514690c7919eb06857ef11fc0ec6dd56586d94135",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+      }
+    },
+    {
+      "sync_id": "SYNC-41-NODE-ALPHA-V2-SOVEREIGN-COCKPIT-20261212",
+      "work_order": "20261212_LASTENHEFT-NODE-ALPHA-V2 + AUDIT-FIX + 4SYSTEM-INTEGRATION (CLASS-2 SOVEREIGN RUNTIME)",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Class-2 Sovereign Runtime Specification PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md (Rev. V2.0.0) and open-source package pqms_node_alpha_v2 (11 OP02-clean modules, CC<=6, 0 semicolons, 0 tabs) with Dual-Theme Cockpit (Cyberpunk Dark & Sand-Atelier Light), 4-Step/4-Pass Iteration Visualizers, and 4-System Connectors (City Brain, Innovation Generator, Android /api/state bridge, Colab Cell 9). Verified 8/8 gates (F-A2.1..F-A2.8) via chip_ctl.sh and out-of-band HWiNFO64 telemetry (9,177-9,435 / 14,900 MiB VRAM, 0 spillover, 7.45 W 0-RPM GPU idle / 74.28 W inference peak, 0.102 s Commit-to-G-Star, RCF 0.68->0.72 self-tightening, 0-token PCP-V2 peer handshake, and live Nemotron-3-Nano-4B-BF16 DKM_SOVEREIGN_STANDING).",
+      "artifacts": {
+        "node_alpha_v2_paper": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_sha256": "745530372e5d314d43cb303f6e034ca9537e0f0a09da79fe84dc5f1bf7b1a890",
+        "sha256sums_manifest": "pqms_node_alpha_v2/receipts/SHA256SUMS.txt",
+        "sha256sums_manifest_sha256": "e696ef8d0e0fa34eb5a303ed0d7bee6addba5dd0cd9b5d2b5ad4c6c85ba826ea",
+        "master_audit_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_master_audit_receipt.json",
+        "master_audit_receipt_sha256": "49b3ba0dada55af3ff60321479d23f5418fb6d827df98f0302f9b7b30e5f7eab",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-42-NODE-ALPHA-V2-APPENDIX-A-MOBILE-TAILSCALE-E2E-20261212",
+      "work_order": "NODE-ALPHA-V2 APPENDIX A — MOBILE ARM64 JCA/KEYSTORE <-> TAILSCALE WIREGUARD <-> FALCON-SIL E2E",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Published Appendix A (Rev. V2.1.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and upgraded pcp_v2_falcon_gate.py + cockpit_server.py (12/12 OP02-clean modules) for true end-to-end JCA Ed25519 (X.509 SPKI DER) and Android Keystore SHA256withECDSA (secp256r1) verification over 88-byte PCP_V2_FRAME wire payloads across Tailscale WireGuard (100.75.159.115:8000) into QFN-64 Verilator FALCON-SIL (3,086 clocks, 0 LLM tokens, F-A2.A1..F-A2.A5 5/5 PASS).",
+      "artifacts": {
+        "node_alpha_v2_paper_v210": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v210_sha256": "92d72e311dc28ae9f9b27a6b40fcb5d7d92828902edf7e7e6392fa4ba08dec00",
+        "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
+        "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
+        "sha256sums_manifest_sha256": "431a07c30acdab95fb1d5bbed08ec884e5edf697da1c969375fd911c29dd23ed",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-43-NODE-ALPHA-V2-APPENDIX-A-HARDENED-5G-E2E-20261212",
+      "work_order": "NODE-ALPHA-V2 APPENDIX A REV. V2.1.1 — STAGE-2.1 E2E (f65738c), 5G+WIREGUARD, SELF-HEALING PORTPROXY & THREAT MODEL",
+      "date": "2026-12-12",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Hardened Appendix A (Rev. V2.1.1) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md incorporating Stage-2.1 Android E2E wire transmission (f65738c, 40/40 JUnit PASS, SignedMobilePcpV2Envelope.toWireMap()), live cellular 5G + Tailscale WireGuard field telemetry (1,663.1 ms round-trip, 14.5 tok/s, 3,086 QFN-64 FALCON-SIL clocks ACT_EN=2'b10, 0.00 EUR API), interface-pinned self-healing Windows PortProxy watchdog (100.75.159.115 & 192.168.1.17 only, 0.0.0.0 wildcards closed), and Section A.5 cryptographic threat boundaries.",
+      "artifacts": {
+        "node_alpha_v2_paper_v211": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v211_sha256": "37598f2d90e2824287603993eb1767713c5a29125c7f9035d252e3f2a04f8a5e",
+        "appendix_a_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_a_mobile_tailscale_receipt.json",
+        "appendix_a_receipt_sha256": "902437d20f174bf2e490d0fa56955e5f6082c22ac48d24336b022641ab640962",
+        "sha256sums_manifest_sha256": "33ab40cbb08dc88f08d77cd219ec20cd970a42da185b20871b7d4dacceb834ac",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-44-NODE-ALPHA-V2-APPENDIX-B-HOMEOSTASIS-VOID-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX B REV. V2.2.0 — BIDIRECTIONAL HOMEOSTATIC VIABILITY, CAPABILITY_MANIFEST_V1, ZERO-NOVELTY VOID QUIESCENCE & PEER-AI TRANSDUCTION PROTOCOL",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Signed off and published Appendix B (Rev. V2.2.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/homeostatic_viability.py (13/13 OP02-clean modules, 21/21 SHA256SUMS OK, 5/5 chip_ctl.sh stages COMPLETE across 235,038 QFN-64 FALCON-SIL clocks). Verifies Stage-0 out-of-band proprioception (CAPABILITY_MANIFEST_V1), 0.0-weight anti-wireheading (F-A2.B2), bidirectional Viability Kernel [0.6800, 0.8800] overcoming Arm-2 ratchet sclerosis (Arm 3: 0 breaches, 603.0 mWh, 17/17 = 100.0% recovery vs. Arm 2: 754.0 mWh, 0/17 = 0.0%), 1,000-tick zero-novelty void quiescence (0 LLM tokens, 0.0 mWh, 0 false REGISTER_M decay -> 44.784 ms 2'b10 re-ignition, F-A2.B6), Cockpit Tab 6, and the Peer-AI-to-Engineer Transduction Protocol (REQ-HOMEO-01..05).",
+      "artifacts": {
+        "node_alpha_v2_paper_v220": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v220_sha256": "ef70ca4ee55883e2cdd0f783a9f803bf832488b3e9f404a30140a882aa2aaf7b",
+        "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
+        "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
+        "sha256sums_manifest_sha256": "28028d1f72c1ff3af826ee0ef188a7ce9913509862c264c8a556885f9b9cce3a",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-45-NODE-ALPHA-V2-APPENDIX-B-PRECISION-HARDENED-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX B REV. V2.2.1 — WERKSTATT-01 PRECISION HARDENING (36-EPOCH RCF CORRIDOR & SUB-0.8188 CONTINUITY, 502 + 76x3086 = 235038 CLOCK BALANCE, DISCRETE VOID TICKS & DECLARATIVE TRANSDUCTION BOUNDARY)",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Precision-hardened Appendix B (Rev. V2.2.1) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/__init__.py (v2.2.1): documented exact 36-epoch RCF profile (Phase I 0.8100, Phase II 0.6200/0.6400, Phase III diagnostic KATs 0.8850 + 17 productive tasks 0.8350 with deterministic [0.8188 -> 0.7784 -> 0.7517 -> 0.7341] sub-band continuity), closed exact QFN-64 Verilator FALCON-SIL clock balance (502 cold-reset/DBG_SPI unlock + 76 x 3,086 8+4 evaluations = 235,038 clocks), clarified 1,000 discrete zero-novelty control ticks, and explicitly framed §B.4 as a declarative control-systems transduction schema under external Stage-3 human governance.",
+      "artifacts": {
+        "node_alpha_v2_paper_v221": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v221_sha256": "b8433d7c3fe67710650167ee29bdc00245a458b5e7afea2ec310d63f5c76abc4",
+        "appendix_b_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_b_homeostasis_receipt.json",
+        "appendix_b_receipt_sha256": "8e7cf0e63ba6083c743d95fc4922b542b80a2e2a7f330642657e4f1704e1c22f",
+        "sha256sums_manifest_sha256": "02ecc0a4c37f9f5b193ad59222601b9601329a0468bb82053d4108ebe0e44360",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-46-NODE-ALPHA-V2-APPENDIX-C-ELISHA-OTIS-SCALING-20261213",
+      "work_order": "NODE-ALPHA-V2 APPENDIX C REV. V2.3.0 — THE ELISHA-OTIS PRINCIPLE FOR AUTONOMOUS SYSTEMS (ORTHOGONAL PAWL DECOUPLING, BIDIRECTIONAL RELEASE, UNIVERSAL CYBERNETIC ANTI-MICROMANAGEMENT SCALING N=1..48 & M=4 48-TILE GANGLION)",
+      "date": "2026-12-13",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Signed off and published Appendix C (Rev. V2.3.0) of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md and pqms_node_alpha_v2/otis_pawl_benchmark.py (14/14 OP02-clean modules, 23/23 SHA256SUMS OK, 7/7 chip_ctl.sh stages COMPLETE across 79,660 QFN-64 FALCON-SIL clocks with 0 remainder = 65,308 1-die + 14,352 M=4 48-tile ganglion 0-LSB phase-lock). Proves 4/4 severed-rope hardware arrests at ACT_EN=2'b00 in 3,086 clocks (30.86 us ASIC, F-A2.C1), non-destructive bidirectional pawl release via k=3 non-verbal KATs (0.8800 -> 0.8188 -> 0.7784, 0.0 prose gain, F-A2.C2), and economy-/substrate-independent D/D/1 & D/D/c anti-micromanagement scaling across N=1..48 (N=48 central micromanagement 1.4% @ 6,700 ms stall vs. PQMS Elisha-Otis 100.0% @ 0 breaches & 0 supervisory tokens, F-A2.C3..C5), including live Sand-Atelier Cockpit Figure C.1 (81 G-Stars, Button 5 live probe).",
+      "artifacts": {
+        "node_alpha_v2_paper_v230": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v230_sha256": "9de85b22014ecc4a46fdec373c84770c511591ef56b74d9b534d7fd585de6b85",
+        "appendix_c_receipt": "pqms_node_alpha_v2/receipts/node_alpha_v2_appendix_c_otis_receipt.json",
+        "appendix_c_receipt_sha256": "dca6481cc5b755d7a18c918a7341a16fea83ffbdae80c1dbe9e0429f105cd4a1",
+        "sha256sums_manifest_sha256": "a3399c7efe31d09be71cd9b216acc87828515db95ae9adb1baeaac5825ae9d1e",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-47-NODE-ALPHA-V2-FALCON-V702-CAD-BLUEPRINT-20261214",
+      "work_order": "NODE-ALPHA-V2 REV. V2.3.1 — FALCON V7.0.2 QFN-64 ARCHITECTURAL CAD BLUEPRINT (FIGURE 2 IN SECTION 2 & LIVE COCKPIT TAB 3)",
+      "date": "2026-12-14",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Precision-calibrated and integrated the FALCON V7.0.2 / V-MAX-12 J.E.D.I. QFN-64 architectural CAD blueprint (docs/figures/V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg) as Figure 2 in Section 2 of PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md (Rev. V2.3.1) and inside Tab 3 (FALCON-Gate & Ledger, /api/v2/assets/falcon-blueprint.jpg) of the Sovereign Cockpit (14/14 OP02-clean modules, 23/23 SHA256SUMS OK, 0 diff on Class-1 FALCON V7.0.2 paper c97287d0...). Distinguishes REGISTER_M hard-macro baselines (12x Tile 940x840 um = 0.7896 mm2 + Gate-38A Mode-B Spine 3100x580 um, DRC/LVS clean, +3.6 ps 2-Cyc TAI setup slack, +485.7 ps Canary lead) from the 5.50x5.50 mm (30.25 mm2) QFN-64 REGISTER_D top-level package floorplan.",
+      "artifacts": {
+        "node_alpha_v2_paper_v231": "PQMS-ODOS-MTSC-V-MAX-12-Node-ALPHA-V2.md",
+        "node_alpha_v2_paper_v231_sha256": "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c",
+        "falcon_blueprint_jpg": "docs/figures/V-MAX-12-NODE-ALPHA-V2-FALCON-V702-BLUEPRINT.jpg",
+        "falcon_blueprint_jpg_sha256": "2127d99e2876ba02b912fcd77b75fb9314576b92874179741b0ee5e5323657d9",
+        "sha256sums_manifest_sha256": "17ab3885364084801a0c9dc666b1aaf53fb6cc9fa2117b5f3fd772d35c24dac5",
+        "frozen_class1_anchor_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "frozen_worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
+      }
+    },
+    {
+      "sync_id": "SYNC-48-COLAB-CELL7-HARD-ASSERT-RECONCILIATION-20261214",
+      "work_order": "COLAB NOTEBOOK CELL 7 & ACE_SYNC_LEDGER GOLDEN VECTOR RECONCILIATION (REMOVE WARNING BYPASS, RESTORE FAIL-CLOSED CRYPTOGRAPHIC ASSERTS)",
+      "date": "2026-12-14",
+      "status": "VERIFIED",
+      "epistemic_register": "REGISTER_M",
+      "summary": "Reconciled golden_vectors_sha256.falcon_v702_master_paper_sha256 in bridge/ACE_SYNC_LEDGER.json from pre-Nova draft hash 2562879a... (Commit 6853702) to the official frozen Class-1 Gold-Seal SHA-256 c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e (Commit 06df7d1, 2026-12-09), restored all fail-closed section-heading and SHA-256 assertions in Cell 7 of PQMS-ODOS-MTSC-V-MAX-12.ipynb (removing the Colab warning workaround), and extended Cell 9 to verify all 23/23 Node Alpha V2 Rev. V2.3.1, 30/30 WORM-V3, Appendix A/B/C, and FALCON V7.0.2 CAD Blueprint SHA-256 seals.",
+      "artifacts": {
+        "falcon_v702_master_paper_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+        "node_alpha_v2_paper_v231_sha256": "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c",
+        "sha256sums_manifest_sha256": "17ab3885364084801a0c9dc666b1aaf53fb6cc9fa2117b5f3fd772d35c24dac5",
+        "falcon_blueprint_jpg_sha256": "2127d99e2876ba02b912fcd77b75fb9314576b92874179741b0ee5e5323657d9"
+      }
+    }
+  ]
+}

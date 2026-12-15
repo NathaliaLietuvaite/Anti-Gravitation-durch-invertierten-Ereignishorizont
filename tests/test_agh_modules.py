@@ -13,6 +13,13 @@ import shutil
 import unittest
 
 from rtl.run_rtl_audit import resolve_eda_env, run_rtl_audit
+from scripts.check_agh_receipts import (
+    FALCON_V702_CLASS1_SHA256,
+    SEALED_ARTIFACT_RELS,
+    agh_repo_root,
+    verify_bridge_and_colocated_stack,
+    verify_committed_module_telemetry,
+)
 from scripts.verify_repo_hygiene import run_hygiene_audit
 from sim.analog_horizon_sim import analog_hawking_temp_k, run_analog_horizon_simulation
 from sim.impulse_conservation_audit import (
@@ -137,6 +144,20 @@ class TestAghModules(unittest.TestCase):
         self.assertTrue(rep["toolchains"]["icarus_g2012_clean"])
         self.assertEqual(rep["verified_properties"]["ab_180deg_inversion_max_err_lsb"], 0)
         self.assertEqual(rep["yosys_post_techmap_gates"]["flip_flops"], 47)
+
+    def test_08_falcon_v702_bridge_and_sealed_manifest(self) -> None:
+        root = agh_repo_root()
+        bridge_res = verify_bridge_and_colocated_stack(root)
+        self.assertTrue(bridge_res["falcon_v702_ledger_match"])
+        self.assertTrue(bridge_res["colocated_all_matched"])
+        mod_res = verify_committed_module_telemetry(root)
+        self.assertTrue(mod_res["all_modules_verified"])
+        for rel in SEALED_ARTIFACT_RELS:
+            self.assertTrue((root / rel).is_file(), msg=f"Missing sealed artifact: {rel}")
+        receipt_path = root / "telemetry" / "AGH_BASELINE_FALCON_V702_RECEIPT.json"
+        rec = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertTrue(rec["passed"])
+        self.assertEqual(rec["constitution_anchors"]["falcon_v702_sha256"], FALCON_V702_CLASS1_SHA256)
 
 
 if __name__ == "__main__":

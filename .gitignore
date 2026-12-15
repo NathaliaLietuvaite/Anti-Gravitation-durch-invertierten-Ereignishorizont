@@ -1,7 +1,7 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
 rtl/sim_build/
 rtl/results.xml
-rtl/*.vcd
-rtl/*.out
-.pytest_cache/
+*.vvp
+*.vcd

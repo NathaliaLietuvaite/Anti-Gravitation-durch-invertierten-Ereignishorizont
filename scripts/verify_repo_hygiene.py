@@ -17,11 +17,11 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINDOWS_ILLEGAL = set('<>:"/\\|?*')
 MODERNIZED_ROOT_SPECS = (
     "README.md",
-    "QRAD-CE-V1.md",
-    "QRAD-CE-V2.md",
-    "QRAD-CE-V3.md",
     "QRAD-CE-V4.md",
     "QRAD-CE-V4-Appendix-B.md",
+    "2025/README.md",
+    "archive/README.md",
+    "rtl/README.md",
 )
 
 
@@ -57,7 +57,7 @@ def run_hygiene_audit(repo_root: str = REPO_ROOT) -> Dict[str, object]:
                 md_files.append(rel)
 
     # 2. Required root governance artifacts
-    for required in ("README.md", "LICENSE"):
+    for required in ("README.md", "LICENSE", "LICENSE.txt", "bridge/ACE_SYNC_LEDGER.json"):
         if not os.path.isfile(os.path.join(repo_root, required)):
             errors.append(f"MISSING_REQUIRED_FILE: {required}")
 
