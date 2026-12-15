@@ -7,7 +7,7 @@
 //                 into Common-Mode Floor Seismic Noise (`common_seismic_q14_o`, rejected
 //                 by 84.29 dB) and True Differential Payload/Gradient Position (`diff_pos_q14_o`).
 //              2. Enforces `INV-CG-01` (`anchor_recoil_ok_i` physical mount reaction interlock)
-//                 and `INV-CG-04` (`0`-cycle or `2`-cycle-persistent anti-clone stuck-bus guard).
+//                 and `INV-TW-02` (`0`-cycle or `2`-cycle-persistent anti-clone stuck-bus guard).
 //              3. Executes shift-only Q2.14 PID phase-steering + velocity-damping control
 //                 (`half_dphi_q14_o`) around a 180-deg counter-propagating standing-wave lock:
 //                 at equilibrium (`half_dphi == 0`), `dac_b == -dac_a` to `0 LSB` (`Halt`),

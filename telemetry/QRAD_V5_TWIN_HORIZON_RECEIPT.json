@@ -101,8 +101,8 @@
     },
     "two_tier_bom_summary": {
       "TIER_A_V5_BENCHTOP_TWIN_GORKOV_1G": {
-        "closed_loop_latency_ns": 185.0,
-        "control_oversampling_ratio": 135.14,
+        "closed_loop_latency_ns": 205.0,
+        "control_oversampling_ratio": 121.95,
         "sub_window_verified": true,
         "total_cost_eur": 4650
       },
@@ -128,8 +128,8 @@
     "icarus_8of8_tb_pass": true,
     "lean_compiled": true,
     "passed": true,
-    "v5_lean_sha256": "a0dd3b5b298de7800ec9726b036a8db37c60da524300ff80845a11d44d013f3a",
-    "v5_rtl_sha256": "d5dd5aac7ccc3635eb53664e08c42a9c78b2ec839fcc705e5ddfbb123c09dfdf",
+    "v5_lean_sha256": "df945a3cb4dd8a17b3ff4d92e9e1ecc30833a822c2e405fe933d102e488d63e1",
+    "v5_rtl_sha256": "37774855f669f9748fada632a11bb985c4640ef19dd3101042d01bd2717ae151",
     "verilator_wall_clean": true,
     "zero_sorry": true
   }

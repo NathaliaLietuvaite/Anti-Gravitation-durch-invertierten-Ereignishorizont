@@ -10,7 +10,8 @@ Comprehensive verification suite for `QRAD-CE-V5` (`F-V5.1` .. `F-V5.6`):
   - Single Inverted White-Hole escape vs. Twin-White-Hole Double-Barrier Cavity confinement.
   - `0-LSB` cycle-accurate parity against `rtl/qrad_v5_twin_anchor_horizon_ctrl.sv` (`8/8` TB).
   - `Lean 4.36.0` compilation of `formal_lean4/QRADV5Theorems.lean` (`6/6` theorems, `0 sorry`).
-  - Two-Tier Net Retail BOM (`Tier A-V5` EUR 4,650 / 185 ns & `Tier B-V5` EUR 64,500 / 95 ns).
+  - Two-Tier Net Retail BOM (`Tier A-V5` EUR 4,650 / 205 ns elec + 315 us acoustic &
+    `Tier B-V5` EUR 64,500 / 95 ns)
   - Strict `OP02` AST quality (`0` tabs, `0` semicolons, `max McCabe CC <= 6`).
 
 OP02-AST-clean: 0 semicolons, 0 tabs, flat functions (max McCabe CC <= 5).
@@ -221,7 +222,9 @@ class TestQradV5Suite(unittest.TestCase):
         ta = boms["TIER_A_V5_BENCHTOP_TWIN_GORKOV_1G"]
         tb = boms["TIER_B_V5_VACUUM_1550NM_HORIZON_GRADIOMETER"]
         self.assertEqual(ta["total_cost_eur"], 4650)
-        self.assertAlmostEqual(float(ta["closed_loop_latency_ns"]), 185.0, places=1)
+        self.assertAlmostEqual(float(ta["closed_loop_latency_ns"]), 205.0, places=1)
+        self.assertAlmostEqual(float(ta["physical_plant_response_us"]), 315.0, places=1)
+        self.assertGreater(float(ta["mechanical_loop_oversampling_ratio"]), 100.0)
         self.assertTrue(bool(ta["sub_window_verified"]))
         self.assertEqual(tb["total_cost_eur"], 64500)
         self.assertAlmostEqual(float(tb["closed_loop_latency_ns"]), 95.0, places=1)

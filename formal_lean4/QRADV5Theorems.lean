@@ -1,21 +1,21 @@
 /-
   formal_lean4/QRADV5Theorems.lean
-  PQMS-QRAD-CE-V5-TWIN-ANCHOR-HORIZON-CONTROL-REV-1.0
+  PQMS-QRAD-CE-V5-TWIN-ANCHOR-HORIZON-CONTROL-REV-1.1
 
   Machine-checked Lean 4.36.0 formal proofs for `QRAD-CE-V5` (`0` sorry, `0` axiom, `0` native_decide):
     1. `closed_system_zero_net_impulse` (`INV-CG-01`): Action-reaction conservation forces
        closed-box internal thrust to identically zero; non-zero payload suspension requires
        exact opposite reaction impulse into a physical anchor + field flux (`F_payload = -(F_anchor + dp_field)`).
-    2. `twin_anchor_steerable_restoring_well` (`INV-CG-02`): Unlike a single unilateral beam,
+    2. `twin_anchor_steerable_restoring_well` (`INV-TW-01`): Unlike a single unilateral beam,
        a Twin-Anchor standing potential (`k_z > 0`) possesses a unique equilibrium position
        `z_eq` that shifts linearly and bijectively with differential Twin phase `delta_phi`
        and exerts restoring force `-k_z * (z - z_eq)` opposing every displacement.
-    3. `equivalence_principle_twin_gradiometer` (`INV-CG-04`): A single local sensor confounds
+    3. `equivalence_principle_twin_gradiometer` (`INV-TW-02`): A single local sensor confounds
        gravity `g` with floor seismic acceleration `a_floor` (`g + a_floor`), whereas a
-       vertical Twin-Anchor pair (`z_2 != z_1`) cancels `a_floor` identically and isolates
-       the genuine gravitational gradient `gamma_zz * (z_2 - z_1)`.
-    4. `twin_white_hole_double_barrier_confinement`: Counter-oriented Twin inverted (white-hole)
-       horizons at `x_A < x_B` reverse inward drift at `x_A` and outward drift at `x_B`,
+       vertical Twin-Anchor proof-mass pair (`z_2 != z_1`) cancels `a_floor` identically and
+       isolates the genuine gravitational gradient `gamma_zz * (z_2 - z_1)`.
+    4. `twin_white_hole_double_barrier_confinement` (`INV-TW-03`): Counter-oriented Twin inverted
+       (white-hole) horizons at `x_A < x_B` reverse inward drift at `x_A` and outward drift at `x_B`,
        bounding wavepackets strictly within the horizon cavity `(x_A, x_B)`.
     5. `twin_dds_differential_offset_exact`: Twin-Anchor 32-bit phase accumulators driven with
        symmetric differential command `(-half_dphi, +half_dphi)` maintain exact phase difference
@@ -47,7 +47,7 @@ theorem closed_system_zero_net_impulse
 def twinAnchorNetForce (k_z z phase_scale delta_phi m_g : Int) : Int :=
   -(k_z * (z - phase_scale * delta_phi)) - m_g
 
-/-- Theorem 2 (`INV-CG-02` — Halt + Kontrolle via Twin Anchor):
+/-- Theorem 2 (`INV-TW-01` — Halt + Kontrolle via Twin Anchor):
     For strictly positive Twin-Anchor trap stiffness `k_z > 0`:
     (a) Any upward excursion `dz > 0` above an equilibrium point (`F_net(z_eq) = 0`) experiences
         strictly downward restoring force `F_net(z_eq + dz) < 0`, and downward excursion `dz < 0`
@@ -90,7 +90,7 @@ theorem twin_anchor_steerable_restoring_well
 def verticalAnchorReadout (g0 gamma_zz z_k a_floor : Int) : Int :=
   g0 + gamma_zz * z_k + a_floor
 
-/-- Theorem 3 (`INV-CG-04` — Equivalence-Principle Single-Anchor Blindness vs. Twin Gradiometer):
+/-- Theorem 3 (`INV-TW-02` — Equivalence-Principle Single-Anchor Blindness vs. Twin Gradiometer):
     (a) A single anchor at `z_1` cannot distinguish `(g0 + da, a_floor)` from `(g0, a_floor + da)`.
     (b) Two vertically separated Twin Anchors (`z_2 != z_1`) cancel arbitrary floor seismic
         acceleration `a_floor` identically, yielding pure tidal/gradient signal
@@ -147,7 +147,7 @@ def qradV5OdosVetoN
 
 /-- Theorem 6: `qradV5OdosVetoN` fails closed (`false`) in `0` clock cycles whenever reset is
     active, PLL unlocks, physical anchor recoil interlock opens (`INV-CG-01`), armed Twin sensor
-    bus collapses to `0-LSB` span (`INV-CG-04`), RCF drops below floor, or Delta-E exceeds ceiling. -/
+    bus collapses to `0-LSB` span (`INV-TW-02`), RCF drops below floor, or Delta-E exceeds ceiling. -/
 theorem qrad_v5_odos_fail_closed
     (rst_n pll_locked anchor_recoil_ok clone_guard_en adc_valid : Bool)
     (span rcf rcf_floor de de_ceil : Nat) :
