@@ -3,12 +3,12 @@
     "colocated_all_matched": true,
     "colocated_files_checked": 4,
     "falcon_v702_ledger_match": true,
-    "ledger_sha256": "080ec54cb44414a58452ce2d948f56e23a43613fe9f3cbb39d09f41bc5a3f5a7"
+    "ledger_sha256": "c3af6a0c3468e536f2e9c3a10a3eb7523e8971a45ffbc23de4a646717ee1f08e"
   },
   "constitution_anchors": {
-    "falcon_v702_sha256": "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e",
+    "falcon_v702_sha256": "2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40",
     "node_alpha_v2_sha256": "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c",
-    "qmk_rvc_v12_rev11_sha256": "d625ce569a6717b4b3e085f932997b071522a8d857b5d4abb0f4dcb6f9bd43a3",
+    "qmk_rvc_v12_rev11_sha256": "ef0ee12102ad10e743e2fdbb90b6e59165137f820b7b159ad0d6a95cd1282316",
     "worm_v3_sha256": "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
   },
   "date": "2026-12-15",
@@ -42,7 +42,7 @@
   "pq_hybrid_active": true,
   "schema": "PQMS-AGH-BASELINE-FALCON-V702-ALIGNMENT-V1",
   "signature_mode": "HYBRID_ECDSA_P256_ML-DSA-65",
-  "signature_proof_sha256": "fd912db4df146601ec4be452613f4a28937134531e06b91963da4f2e06e2823d",
+  "signature_proof_sha256": "778883af39b026327b08735abf48b3c4f4354558d457c40adff7dc5ae86e0677",
   "v5_rtl_and_lean4_audit": {
     "icarus_8of8_tb_pass": true,
     "lean_compiled": true,

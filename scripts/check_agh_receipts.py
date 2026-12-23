@@ -3,7 +3,7 @@
 scripts/check_agh_receipts.py
 
 Independent Forensic Verifier for `Anti-Gravitation-durch-invertierten-Ereignishorizont` (`QRAD-CE-V5`):
-1. Verifies `bridge/ACE_SYNC_LEDGER.json` Class-1 `FALCON V7.0.2` (`c97287d0...`) parity
+1. Verifies `bridge/ACE_SYNC_LEDGER.json` Class-1 `FALCON V7.0.2` (`2796ab48...`) parity
    and colocated sibling repository cryptographic hashes (`WORM-V3`, `Node Alpha V2`, `QMK-RVC-V12`).
 2. Runs `scripts/verify_repo_hygiene.py` (`0` errors, `0` broken relative links) and
    `tools/github_math_guard.py` across active Markdown documentation (`PASS`).
@@ -42,10 +42,10 @@ from rtl.run_rtl_audit import resolve_eda_env
 from scripts.verify_repo_hygiene import run_hygiene_audit
 from sim.neutrino_coldspot_audit import EXPECTED_CATALOG_SHA256 as ICECAT1_CSV_SHA256
 
-FALCON_V702_CLASS1_SHA256 = "c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e"
+FALCON_V702_CLASS1_SHA256 = "2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40"
 WORM_V3_SHA256 = "aef8f7e00db10f2895b8dddf2af740c961270d6b8df6c0c1426d9c4ca087a94c"
 NODE_ALPHA_V2_SHA256 = "a16c08fb6e7608e99fd572e276672e042180a817c57bd47d49e05d129a79220c"
-QMK_RVC_V12_REV11_SHA256 = "d625ce569a6717b4b3e085f932997b071522a8d857b5d4abb0f4dcb6f9bd43a3"
+QMK_RVC_V12_REV11_SHA256 = "ef0ee12102ad10e743e2fdbb90b6e59165137f820b7b159ad0d6a95cd1282316"
 
 MAX_RECEIPT_BYTES = 20480
 

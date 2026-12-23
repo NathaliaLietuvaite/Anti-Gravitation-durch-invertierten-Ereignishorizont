@@ -42,10 +42,17 @@ To protect foundry-deck-verified hardware signoff records from hash churn and cr
 
 1. **Class 1 — Frozen Hardware & Verification Reference (`IMMUTABLE_DOCUMENT_GUARD`):**
    * **`PQMS-ODOS-MTSC-V-MAX-12-JEDI-MASTER-FALCON-V7.0.md`** (`Revision V7.0.2-GATE38A-MODE-B-GOLD-SEAL`) and **`APPENDIX_A_GATE_38A_JEDI_CENTRAL_SPINE.md`** are **FROZEN** at:
-     * `FALCON V7.0.2` SHA-256: `c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e` (`64,729 Bytes`)
-     * `Appendix A` SHA-256: `a004217bd21b0b4dcf1ab555e8844108dca6ebb90eb893b987ef658784dab7e0` (`16,456 Bytes`)
+     * `FALCON V7.0.2` SHA-256: `2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40` (`64,691 Bytes`; pre-`SYNC-50` `EC1/EC2` silicon ROM epoch tag `0xC97287D0` / `c97287d0c060...`)
+     * `Appendix A` SHA-256: `5f79854530555910753c498e9338be723a71c6c60f86ab3fb8bc98d4c03c5f26` (`16,152 Bytes`)
      * `Banner V7.0.2` SHA-256: `51b79967c40a39612090d93c3a3becbabad46efb7425142be940cbe7a9a87c4a` (`212,822 Bytes`)
    * Like `rtl_v6/` under `IMMUTABLE_SILICON_GUARD`, this Gold-Seal reference document is **not** modified for application brainstorms, domain extensions, or iterative discussions. It is updated **only** upon a new physical PnR / foundry-deck EDA signoff milestone (e.g., `SYNC-38 Gate 38B` / `12`-Core Top-Level Assembly -> `V7.1`).
 2. **Class 2 — Living Companion, Discussion & Domain Application Papers (e.g., Audio, Extended City Brain, Quantum Orchestration):**
    * New cross-domain research, **Audio** architecture & experiments, working hypotheses, and software/simulation integrations are authored as **standalone Companion / Discussion manuscripts** (`REGISTER_F` / `REGISTER_D` / host-measured `REGISTER_M`).
-   * Each Class-2 manuscript cites the frozen `FALCON V7.0.2` reference core by its immutable SHA-256 (`c97287d0c060f9f6d6ec76db821f604a5e095d47389a0f0bf1671c1d943e074e`) and syncs across the 5-repository distribution network (`PQMS-SOVEREIGN-CORE-ANDROID-APP`, `Quantenkommunikation`, `Oberste-Direktive`, `pqms-v100-innovation-generator`, `quantum-city-brain-nexus`) + `GEMINI-GITHUB/02_PAPERS` upon milestone release.
+   * Each Class-2 manuscript cites the frozen `FALCON V7.0.2` reference core by its immutable SHA-256 (`2796ab481da18cc804bcc6af96fa6a22291e8b5dc0c673d8b4e1fa2d34254b40`; historical `SYNC-38..49` / `EC1-EC2` ROM epoch `c97287d0c060...`) and syncs across the 5-repository distribution network (`PQMS-SOVEREIGN-CORE-ANDROID-APP`, `Quantenkommunikation`, `Oberste-Direktive`, `pqms-v100-innovation-generator`, `quantum-city-brain-nexus`) + `GEMINI-GITHUB/02_PAPERS` upon milestone release.
+
+---
+
+## Host-Path Anonymity & Canonical NTFS Gold-Archive Root (`[SYNC-50]`)
+
+* Windows host user-profile paths (`/mnt/c/Users/<HostUser>/...` or `C:/Users/<HostUser>/...`) are strictly prohibited across all repositories, manuscripts, telemetry receipts, manifests, and handoffs.
+* All persistent Windows-NTFS Gold-Archives outside WSL2 `ext4.vhdx` reside exclusively under `/mnt/c/vmax_gold_archives/` (`C:/vmax_gold_archives/`), verified via `sha256sum -c` and sealed Read-Only (`chmod -R a-w` + `attrib +R`).
